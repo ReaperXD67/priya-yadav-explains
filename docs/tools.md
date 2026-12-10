@@ -17,15 +17,34 @@ The native MCP server reported version 0.2.8. All eleven configured tools were p
 
 ## Editorial skills
 
-Four project-local skills cover Reel scripts, caption linting, profile review and review of published metrics. Open this project in a fresh Codex chat to discover them. The Python programs also run directly.
+Eleven Instagram skills are installed in this project. Open the repository in a fresh Codex chat to discover them. The upstream collection contains thirteen entries at commit `d03c56bb598be770c60b201f94237e5d1a4268a6`. Each installed instruction file has been adapted for Priya's Hindi and Hinglish explainers. [Upstream repository and revision](https://github.com/Jakeschincariol/instagram-agent-skill/tree/d03c56bb598be770c60b201f94237e5d1a4268a6) · [MIT copyright and license](../.agents/skills/instagram-agent-skill-LICENSE.txt)
+
+| Upstream entry | Project decision | Example task |
+| --- | --- | --- |
+| [ig-plan](../.agents/skills/ig-plan/SKILL.md) | Installed | Plan one recording slot and a companion carousel, with the question, source, timezone and outstanding fact check. |
+| [ig-viral](../.agents/skills/ig-viral/SKILL.md) | Installed | Compare Reel views at 24 hours against each account's own 24-hour baseline. Retain the source and identify one editorial choice to test. |
+| [ig-reel](../.agents/skills/ig-reel/SKILL.md) | Installed | Write a sourced opening and time a first read of the script. |
+| [ig-human](../.agents/skills/ig-human/SKILL.md) | Installed as a spoken editing guide | Simplify a line in Hinglish while keeping the proposal qualifier, legal meaning and original attribution. Automatic character removal can change Indic text, so editing is manual. |
+| [ig-caption](../.agents/skills/ig-caption/SKILL.md) | Installed | Check the first line, legibility, topic hashtags and source context. Review Hindi hashtags manually. |
+| [ig-carousel](../.agents/skills/ig-carousel/SKILL.md) | Installed | Storyboard the three seat figures with a slide-level source and alt text for every visual. |
+| [ig-story](../.agents/skills/ig-story/SKILL.md) | Installed | Draft a viewer question, an answer frame and a link to the source. |
+| [ig-repurpose](../.agents/skills/ig-repurpose/SKILL.md) | Installed | Find an independently understandable clip, its exact timecode and reusable credits. |
+| [ig-profile](../.agents/skills/ig-profile/SKILL.md) | Installed | Review the proposed handle, bio, cover and future pinned introduction. |
+| [ig-reply](../.agents/skills/ig-reply/SKILL.md) | Installed | Draft a public answer to a genuine question or correction under a channel episode. |
+| [ig-audit](../.agents/skills/ig-audit/SKILL.md) | Installed | Review first-party retention, shares, saves and watch time at comparable post ages. |
+| [ig-comment](https://github.com/Jakeschincariol/instagram-agent-skill/tree/d03c56bb598be770c60b201f94237e5d1a4268a6/skills/ig-comment) | Deferred | The upstream daily engagement round is aimed at placing comments on other accounts. Viewer questions are covered by `ig-reply`. |
+| [ig-dm](https://github.com/Jakeschincariol/instagram-agent-skill/tree/d03c56bb598be770c60b201f94237e5d1a4268a6/skills/ig-dm) | Deferred | Sales pitches, keyword delivery and follow-up campaigns fall outside the channel's editorial work. |
+
+The offline Python tools run directly from the project root.
 
 ```powershell
 python -X utf8 .agents/skills/ig-reel/hookscore.py --hook "Why are there 543 elected Lok Sabha seats?" --json
 'Why are there 543 elected Lok Sabha seats?' | python -X utf8 .agents/skills/ig-reel/beats.py - --target 6 --json
 'India has 543 elected Lok Sabha seats. What determines those numbers? Save this explanation.' | python -X utf8 .agents/skills/ig-caption/caption.py - --keywords "Lok Sabha" --json
+"account`tage_hours`tviews`tmedian`thook`nExample`t24`t900`t600`tWhat is a seat ceiling?" | python -X utf8 .agents/skills/ig-viral/swipe.py - --age-hours 24 --json
 ```
 
-All three commands ran with Python's standard library. The sample caption passed the linter. The timing script estimated 2.91 seconds for the eight-word line at 165 words per minute. English-language pattern matches and prescribed scores are weak evidence for Hindi copy. Use the recorded timing and retention data from published episodes. The four instruction files have been adapted to this project. The Python and JSON files preserve the upstream versions. [Original skill source](https://github.com/Jakeschincariol/instagram-agent-skill/tree/d03c56bb598be770c60b201f94237e5d1a4268a6) · [Included MIT notice](../.agents/skills/instagram-agent-skill-LICENSE.txt)
+The sample caption passed the linter. The timing script estimated 2.91 seconds at 165 words per minute. The synthetic comparison produces a 1.5× ratio. The adapted `swipe.py` accepts exact counts, filters by observation age, and leaves a missing or zero median unranked. Its example counts are test data. The Reel and caption scripts and the two JSON reference files retain their upstream contents. English-language pattern matches have limited value for Hindi copy. Check the recorded timing and use the channel's own published results. [Instagram Professional Dashboard guidance](https://about.fb.com/news/2024/10/best-practices-education-hub-creators-instagram/)
 
 ## Connect Instagram and YouTube over MCP
 
@@ -49,7 +68,7 @@ The caption identifies no MCP provider or YouTube upload tool. The public profil
 | Component | Version and license | Decision |
 | --- | --- | --- |
 | [Obscura](https://github.com/h4ckf0r0day/obscura/releases/tag/v0.2.8) | v0.2.8, 30 Nov 2026. Apache-2.0. | Adopt the standard archive. A portable engine and two runtime DLLs suffice. No Node install or system PATH change required. |
-| [Instagram agent skills](https://github.com/Jakeschincariol/instagram-agent-skill/tree/d03c56bb598be770c60b201f94237e5d1a4268a6) | d03c56b, 13 Sep 2026. MIT. Two commits on the inspected branch. | Adapt four of the thirteen skills. This adds offline editing tools without credentials or a network client. |
+| [Instagram agent skills](https://github.com/Jakeschincariol/instagram-agent-skill/tree/d03c56bb598be770c60b201f94237e5d1a4268a6) | d03c56b, 13 Sep 2026. MIT. Two commits on the inspected branch. | Eleven of thirteen entries adapted. The four command-line tools run locally with Python's standard library. |
 | [Google API Python Client](https://github.com/googleapis/google-api-python-client/tree/d168b03d2c6786a788fd02aac66f6c54f3e5dec3) | d168b03, 8 Dec 2026. Apache-2.0. | Reference for YouTube's OAuth and media upload patterns. The official API supports video upload with metadata. [YouTube video upload](https://developers.google.com/youtube/data/reference/rest/v3/videos/insert) |
 | [Meta Reels publishing samples](https://github.com/fbsamples/reels_publishing_apis/tree/7bf98f94e75d841ecc9612c0061881d1d713c6bd) | 7bf98f9, 17 Sep 2026. Custom license restricted to use with Facebook services and APIs. | Reference only. Consult current Meta documentation for the selected login type, permission names, and container lifecycle. [Content publishing](https://developers.facebook.com/documentation/instagram-platform/content-publishing) |
 | [Self-hosted Instagram MCP](https://github.com/pratikgh0se/instagram-mcp/tree/8d76f6c924f0424e56923a2911183170a8d3144a) | 8d76f6c, 2 Nov 2026. MIT. Node 22.13+, MCP SDK and Zod. | Defer. It adds an Instagram-only server and developer credentials. The hosted Buffer connection covers both requested platforms. |

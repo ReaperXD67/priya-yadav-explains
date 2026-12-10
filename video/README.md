@@ -1,4 +1,4 @@
-# Lok Sabha ki 850 seats?
+# 543 seats aur 850 ka prastaav | Lok Sabha delimitation
 
 The first Priya Yadav episode explains delimitation, Lok Sabha representation and women's reservation in Hinglish. The opening identifies 850 as the proposed constitutional cap. The video dates its legislative status to 8 December 2026. Both post captions include the subsequent ratifications reported on 10 December.
 

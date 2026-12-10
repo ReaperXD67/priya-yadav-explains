@@ -1,0 +1,21 @@
+# YouTube title and cover review
+
+The project-local [yt-package skill](../.agents/skills/yt-package/SKILL.md) checks the title alongside the cover wording. Run it before exporting another cover or enter several title candidates in a UTF-8 file, one per line.
+
+```powershell
+python .agents/skills/yt-package/title.py --title "Lok Sabha ki 850 seats?" --thumb "Prastaavit seema" --json
+```
+
+The checker reports length, repeated words, number use and a rough mobile prefix. The 66-character pre-launch draft beginning “Lok Sabha ki 850 seats?” triggered the length warning. A second dry run counted 54 characters in “543 seats aur 850 ka prastaav | Lok Sabha delimitation”. That wording puts the existing 543 seats and the proposed figure of 850 before the topic label. The output score is an editorial heuristic. Actual reach and retention come from [channel analytics](analytics.md). The skill can be invoked when opening this checkout in a fresh Codex turn.
+
+## Provenance
+
+Installed with Codex's skill installer on 10 December 2026. The source is UtilLayer and Jake Schincariol's YouTube-specific project, release v1.2.0 (29 October 2026), pinned to `e0ac1e7476e71bed780a6e2ae19a929e40146c87`. The installed subtree contains the skill instructions, a Python standard-library CLI and the upstream MIT license. The original two files matched the downloaded revision byte-for-byte before adaptation. The CLI reads the supplied copy or a user-selected local text file and writes to standard output. It has no network, subprocess, credential or package-install code. [Pinned source](https://github.com/utillayer/youtube-agent-skill/tree/e0ac1e7476e71bed780a6e2ae19a929e40146c87/skills/yt-package) · [License](../.agents/skills/yt-package/LICENSE)
+
+The local instructions use this checkout's editorial brief. The tokenizer preserves Devanagari vowel marks and ignores selected Hindi and Roman Hindi function words during title-cover overlap checks. A two-word Devanagari cover test detected the shared words and kept the word count at two.
+
+## Other candidates checked
+
+- **OpenAI's curated skills.** The reviewed catalog revision, updated 28 October 2026, includes [transcribe](https://github.com/openai/skills/tree/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/transcribe), [speech](https://github.com/openai/skills/tree/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/speech) and [Notion research documentation](https://github.com/openai/skills/tree/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/notion-research-documentation), each with an Apache-2.0 license. The first two call a hosted audio API. This episode already has recorded narration and subtitles. The research skill requires an authorized Notion workspace; the channel's citations live with its episode in Git.
+- **FFmpeg production skill.** The [MIT-licensed FFmpeg skill](https://github.com/kajisho5/ffmpeg-skill/tree/28c58b7081dd8444cbc8a95e179d2f269be503fe) was maintained on 10 December. It provides a much larger Python toolset for media preparation. This pipeline already verifies its encoded video with FFmpeg/ffprobe, and the current episode has a finished export. No additional media runtime was installed.
+- **Retention and SEO skills.** UtilLayer's [retention](https://github.com/utillayer/youtube-agent-skill/tree/e0ac1e7476e71bed780a6e2ae19a929e40146c87/skills/yt-retention) and [SEO](https://github.com/utillayer/youtube-agent-skill/tree/e0ac1e7476e71bed780a6e2ae19a929e40146c87/skills/yt-seo) share the MIT release above. Retention requires a retention curve and a companion parser for transcript mapping. Its fixed 30-second thresholds have no channel-specific validation. The description checklist overlaps the existing source and copy review. Both remain upstream.

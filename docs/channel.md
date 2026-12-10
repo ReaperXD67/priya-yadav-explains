@@ -1,6 +1,8 @@
 # Priya Yadav
 
-Use **Priya Yadav** as the display name on both platforms. The first-choice handle is **@PriyaYadavExplains**. It contains her full public name, describes the format, and can be spoken and typed without explaining punctuation or numbers. If either platform has assigned it, try **@PriyaYadavBriefs** on both. A public search on 10 December 2026 returned no exact match for either candidate. Each platform confirms availability only when it accepts the handle. Reach has to be measured after launch. [YouTube handle guidelines](https://support.google.com/youtube/answer/11585688)
+Set the exact YouTube channel name and Instagram **Name** field to **Priya Yadav**. First choice for the @username on each platform is **@priyayadav**. If it is taken, try **@priya.yadav**, then **@priyayadavexplains** only if needed. Use a fallback once the platform accepts it.
+
+**Public handle check, 10 December 2026.** Obscura opened YouTube’s exact handle URL and found an existing channel named Priya Yadav. Its ownership is unverified. Instagram’s robots rules blocked inspection of its exact profile URL, so the Instagram username’s availability is unknown. Neither handle was reserved in this check. [YouTube handle](https://www.youtube.com/@priyayadav) · [YouTube handle guidelines](https://support.google.com/youtube/answer/11585688) · [Instagram username guidance](https://help.instagram.com/513717858639392/)
 
 ## Profile copy
 
