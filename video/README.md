@@ -5,7 +5,7 @@ The first Priya Yadav episode explains delimitation, Lok Sabha representation an
 | File | Use |
 | --- | --- |
 | [delimitation.mp4](https://github.com/ReaperXD67/priya-yadav-explains/releases/download/delimitation-v1/delimitation.mp4) | Finished 9:16 upload for both platforms. Save it as `video/delimitation.mp4` in a fresh clone. |
-| [cover.jpg](cover.jpg) | Frame at 3.2 seconds. Select the same frame in the YouTube Shorts editor or use the 3,200 ms cover setting for the Reel. |
+| [cover.jpg](cover.jpg) | Frame at 59.2 seconds showing the proposed 550 → 850 ceiling and bill clause. Select it in the main YouTube mobile app. The Reel publisher uses 59,200 ms. The number, maximum-strength heading and bill citation remain visible in a centered 3:4 crop. |
 | [post.json](post.json) | YouTube title and description, Instagram caption and cover time, and SHA-256 of the prepared media file |
 | [Roman Hindi captions](delimitation.hi-Latn.srt) · [English subtitles](delimitation.en.srt) | Optional platform subtitle tracks. The MP4 itself carries Roman Hindi captions. |
 
@@ -26,3 +26,33 @@ The music is “Deep Techno Ambience” by Alejandro Magaña (A. M.), Mixkit ite
 The distribution copy is 86,782,173 bytes, down from 257,101,222 bytes. It contains 4,238 frames at nominal 30 fps, 1080 × 1920 progressive H.264, 48 kHz stereo AAC and 141.29 seconds of media. The MP4 metadata precedes the media payload. FFmpeg decoded the entire file without errors and measured −14.1 LUFS integrated and −0.89 dBTP true peak. The first three flash frames were replaced with the following picture, and the proposed-cap label is visible throughout the 3.8-second hook. The cover comes directly from this export.
 
 Both subtitle tracks have 47 timed cues with at most two lines per cue. Representative frames and the cover were inspected. The platform transcodes, Content ID result and on-device playback require a live upload. [Meta Reel specifications](https://github.com/fbsamples/reels_publishing_apis/blob/main/insta_reels_publishing_api_sample/README.md)
+
+### Recheck the subtitles
+
+Thirteen English cues were edited for reading speed. Peak speed fell from 26.98 to 20.11 characters per second. The number of English cues above 20 fell from ten to one. In the Roman Hindi track, the question at 0:12 stays visible for an extra 308 ms in the following pause. This reduced peak speed from 26.50 to 24.02 while preserving every transcribed word. Every cue in both languages starts at its original time.
+
+Run the following PowerShell commands from the repository root with uv and Python 3.14. The optional QA environment uses pysubs2 1.9.1, a pure-Python MIT-licensed SRT parser released on 30 October 2026. The publishing environment runs independently. [PyPI release and wheel](https://pypi.org/project/pysubs2/1.9.1/) · [Pinned license](https://github.com/tkarabela/pysubs2/blob/6371ae8bc2f9fed19aeb51a8e09d920e8bb86ce5/LICENSE.txt)
+
+```powershell
+$subtitlePython = '.\tools\runtime\subtitle-qa\Scripts\python.exe'
+if (-not (Test-Path -LiteralPath $subtitlePython)) { uv venv --python 3.14 tools/runtime/subtitle-qa }
+'pysubs2==1.9.1 --hash=sha256:4210ebedc54e8272e741fc5888a1721f74056bbd91b7aac7cc90b6559cd055b4' | uv pip install --python $subtitlePython --only-binary :all: --require-hashes --no-deps -r -
+
+@'
+from pathlib import Path
+import pysubs2
+
+for filename in ("delimitation.en.srt", "delimitation.hi-Latn.srt"):
+    track = pysubs2.load(Path("video") / filename, encoding="utf-8")
+    assert len(track) == 47
+    previous_end = 0
+    speeds = []
+    for cue in track:
+        lines = cue.plaintext.splitlines()
+        assert 1 <= len(lines) <= 2 and max(map(len, lines)) <= 43
+        assert previous_end <= cue.start < cue.end <= 141288
+        previous_end = cue.end
+        speeds.append(len(" ".join(lines)) * 1000 / cue.duration)
+    print(filename, "peak", round(max(speeds), 2), "characters per second")
+'@ | & $subtitlePython -
+```

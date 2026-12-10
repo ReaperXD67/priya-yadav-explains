@@ -1,4 +1,4 @@
-"""Authorize a YouTube channel using Google desktop OAuth in the system browser."""
+"""Authorize a YouTube channel using a consent URL and a local OAuth callback."""
 
 import os
 import sys

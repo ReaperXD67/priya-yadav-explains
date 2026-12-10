@@ -1,1 +1,2 @@
 mcp_servers.buffer = { url = "https://mcp.buffer.com/mcp", enabled_tools = ["get_account", "list_channels", "get_channel", "create_post", "edit_post", "list_posts", "get_post", "get_aggregated_post_metrics"] }
+mcp_servers.obscura = { command = "./tools/runtime/obscura-0.2.8/obscura.exe", args = ["mcp", "--obey-robots"], enabled_tools = ["browser_navigate", "browser_snapshot", "browser_links", "browser_markdown", "browser_click", "browser_fill", "browser_select_option", "browser_press_key", "browser_wait_for_text", "browser_reload", "browser_screenshot"] }

@@ -60,8 +60,10 @@ def credentials(connect=False):
                     "Save the Google Desktop OAuth client JSON outside the repo; set PRIYA_YOUTUBE_CLIENT.")
             flow = InstalledAppFlow.from_client_secrets_file(
                 str(client), SCOPES, autogenerate_code_verifier=True)
-            creds = flow.run_local_server(host="127.0.0.1", port=0, timeout_seconds=300,
-                                          prompt="select_account consent", access_type="offline")
+            creds = flow.run_local_server(
+                host="127.0.0.1", port=0, timeout_seconds=300, open_browser=False,
+                authorization_prompt_message="Open this private consent URL on this computer: {url}",
+                prompt="select_account consent", access_type="offline")
             require(creds.refresh_token, "Google did not grant offline access. Reconnect the account.")
         else:
             require(path.is_file(), "Run python scripts/connect_youtube.py first.")
@@ -132,6 +134,10 @@ def upload_youtube(path, meta, digest, state, save):
     session = state.get("session")
     if not session:
         snippet = {"title": meta["title"], "description": meta["description"], "categoryId": "27"}
+        if "audio_language" in meta:
+            snippet["defaultAudioLanguage"] = meta["audio_language"]
+        if "metadata_language" in meta:
+            snippet["defaultLanguage"] = meta["metadata_language"]
         status = {"privacyStatus": "public", "selfDeclaredMadeForKids": meta["made_for_kids"]}
         if "contains_synthetic_media" in meta:
             status["containsSyntheticMedia"] = meta["contains_synthetic_media"]

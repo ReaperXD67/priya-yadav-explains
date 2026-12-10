@@ -19,7 +19,7 @@ $python = Join-Path $runtime 'Scripts\python.exe'
 ### YouTube
 
 1. Enable YouTube Data API v3 for an owner-controlled Google Cloud project. Configure its OAuth audience, add the channel owner as a test user if the consent app is in Testing, then create a **Desktop app** OAuth client. Save its JSON outside the checkout and any shared drive. [Google desktop OAuth setup](https://developers.google.com/identity/protocols/oauth2/native-app)
-2. Set `PRIYA_YOUTUBE_CLIENT` to the full JSON path. Run `& $python scripts/connect_youtube.py` and select the intended Priya Yadav channel in the system browser. Set `PRIYA_YOUTUBE_CHANNEL_ID` to the channel ID shown after consent and check it against YouTube Studio.
+2. Set `PRIYA_YOUTUBE_CLIENT` to the full JSON path. Run `& $python scripts/connect_youtube.py`. Open the private consent URL it prints in a browser on that computer and select the intended Priya Yadav channel. The local callback completes the connection. Set `PRIYA_YOUTUBE_CHANNEL_ID` to the channel ID shown after consent and check it against YouTube Studio.
 3. If a new owner is using the checkout, authorize that owner's channel on the publishing machine. The access scopes are `youtube.upload` and `youtube.readonly`. The publisher checks the selected channel before sending bytes and requests public visibility explicitly. The receipt includes YouTube's returned privacy and processing status. [Upload method](https://developers.google.com/youtube/data/reference/rest/v3/videos/insert) · [Quota and audit guidance](https://developers.google.com/youtube/data/guides/quota_and_compliance_audits)
 
 ### Instagram
@@ -46,6 +46,9 @@ The implementation uses Graph v27.0. Set `PRIYA_IG_VERSION` when your Meta app r
 `verify` fetches the post from the platform and checks ownership. Check for `public` and `processed` on YouTube, then open its permalink. If processing is pending, rerun `verify` later. Instagram verification returns the Reel permalink. A successful upload receipt can precede public playback. Add any supplied subtitles in YouTube Studio under **Subtitles → Add language → Upload file** and review the rendered text.
 
 To prepare another story, copy the manifest and edit `video`, YouTube title, description and `made_for_kids`, and Instagram caption. Update or remove any hash pinned to the previous export. Optional fields are `youtube.contains_synthetic_media`, `instagram.is_ai_generated`, and `instagram.thumb_offset_ms` for the cover frame. Set disclosure flags according to the finished story and each platform's guidance. [YouTube disclosure guidance](https://support.google.com/youtube/answer/14328491) · [Meta publishing fields](https://developers.facebook.com/documentation/instagram-platform/content-publishing)
+
+`youtube.audio_language` sets the language spoken in the original track (`snippet.defaultAudioLanguage`). `youtube.metadata_language` sets the language of the title and description (`snippet.defaultLanguage`). Both are optional BCP 47 strings, for example `hi` or `en-US`. For this Hindi-led Hinglish episode both are `hi`, including its Hindi title written in Latin script. Preparation checks tag syntax locally. YouTube determines support for individual languages when it processes the request. Supplied fields are sent with the original resumable `videos.insert` request. Both belong to the writable `snippet` part. Omitting a field leaves its selection to YouTube. [Insert rules](https://developers.google.com/youtube/data/reference/rest/v3/videos/insert) · [Language fields](https://developers.google.com/youtube/data/reference/rest/v3/videos#snippet.defaultAudioLanguage)
+
 
 ## Resume or reconcile
 

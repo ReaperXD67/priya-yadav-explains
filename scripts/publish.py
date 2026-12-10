@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import sqlite3
 import subprocess
 import sys
@@ -13,6 +14,34 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PLATFORMS = ("youtube", "instagram")
+
+# RFC 5646, section 2.1. Include irregular grandfathered tags separately.
+LANGUAGE_TAG = re.compile(r"""
+    (?:[a-z]{2,3}(?:-[a-z]{3}){0,3}|[a-z]{4,8})
+    (?:-[a-z]{4})? (?:-(?:[a-z]{2}|[0-9]{3}))?
+    (?P<variants>(?:-(?:[a-z0-9]{5,8}|[0-9][a-z0-9]{3}))*)
+    (?P<extensions>(?:-[0-9a-wy-z](?:-[a-z0-9]{2,8})+)*)
+    (?:-x(?:-[a-z0-9]{1,8})+)?
+""", re.VERBOSE | re.ASCII | re.IGNORECASE)
+IRREGULAR_TAGS = {
+    "en-gb-oed", "i-ami", "i-bnn", "i-default", "i-enochian", "i-hak", "i-klingon",
+    "i-lux", "i-mingo", "i-navajo", "i-pwn", "i-tao", "i-tay", "i-tsu",
+    "sgn-be-fr", "sgn-be-nl", "sgn-ch-de",
+}
+
+
+def well_formed_language_tag(value):
+    if not isinstance(value, str) or not value.isascii():
+        return False
+    tag = value.lower()
+    if tag in IRREGULAR_TAGS or re.fullmatch(r"x(?:-[a-z0-9]{1,8})+", tag):
+        return True
+    match = LANGUAGE_TAG.fullmatch(tag)
+    if not match:
+        return False
+    variants = match["variants"].split("-")[1:]
+    extensions = [part for part in match["extensions"].split("-") if len(part) == 1]
+    return len(variants) == len(set(variants)) and len(extensions) == len(set(extensions))
 
 
 def require(value, message):
@@ -42,6 +71,10 @@ def load_post(manifest):
     require(not any(c in yt["title"] + yt["description"] for c in "<>"),
             "YouTube title and description may not contain angle brackets.")
     require(type(yt["made_for_kids"]) is bool, "Set youtube.made_for_kids to true or false.")
+    for field in ("audio_language", "metadata_language"):
+        if field in yt:
+            require(well_formed_language_tag(yt[field]),
+                    f"youtube.{field} must be a well-formed BCP 47 language tag, such as hi or en-US.")
     for section, field in ((yt, "contains_synthetic_media"), (ig, "is_ai_generated")):
         if field in section:
             require(type(section[field]) is bool, f"{field} must be true or false.")
@@ -120,6 +153,7 @@ def main():
     doc, path, digest = load_post(args.manifest)
     if args.command == "prepare":
         show({"sha256": digest, **probe(path, doc["instagram"].get("thumb_offset_ms", 0)), "title": doc["youtube"]["title"],
+              **{k: doc["youtube"][k] for k in ("audio_language", "metadata_language") if k in doc["youtube"]},
               "description_bytes": len(doc["youtube"]["description"].encode()),
               "caption_characters": len(doc["instagram"]["caption"])})
         return

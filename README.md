@@ -2,7 +2,7 @@
 
 Hinglish explainers about Indian civics and geopolitics. This repository holds the channel artwork, episode research, platform-specific captions and publishing workflow.
 
-![Priya Yadav — Geopolitics in Hinglish](brand/priya-yadav-banner.jpg)
+![Priya Yadav’s channel banner](brand/priya-yadav-banner.jpg)
 
 ## First episode
 
@@ -17,7 +17,7 @@ gh release download delimitation-v1 --repo ReaperXD67/priya-yadav-explains --pat
 python scripts/publish.py prepare video/post.json
 ```
 
-- **Channel setup** — [Profile portrait](brand/priya-yadav-profile.jpg), [banner](brand/priya-yadav-banner.jpg), [bios, handle choice and editorial references](docs/channel.md).
+- **Channel setup** — [Profile portrait](brand/priya-yadav-profile.jpg), [banner](brand/priya-yadav-banner.jpg), [Studio settings, bios and editorial references](docs/channel.md). Run `python scripts/channel_banner.py prepare` to check the artwork. With the intended channel connected, run `scripts/channel_banner.py apply` using the publisher’s Python environment. The command applies the banner with the existing upload authorization and reads the result from the channel. [YouTube banner API](https://developers.google.com/youtube/data/reference/rest/v3/channelBanners/insert)
 - **Publish** — [Direct YouTube and Instagram setup](docs/publishing.md). The publisher checks the destination account, records receipts outside the checkout and can resume an interrupted transfer.
-- **Work through an AI assistant** — [Obscura browser, four editorial skills and Buffer MCP configuration](docs/tools.md). Buffer requires the account owner to connect the channels. Give Buffer or the direct Instagram Login route the release download URL above when it asks for the video URL.
-- **Measure the result** — [First-week metrics](docs/channel.md#read-the-first-results). The source bundle and release are available here. Public social post URLs belong in the episode notes once the platforms verify publication.
+- **Work through an AI assistant** — [Obscura’s native MCP, its browser skill, four editorial skills and Buffer setup](docs/tools.md). Buffer requires the account owner to connect the channels. Give Buffer or the direct Instagram Login route the release download URL above when it asks for the video URL.
+- **Measure the result** — [Import real YouTube Studio and Instagram metrics](docs/analytics.md), then use the [first-week comparisons](docs/channel.md#read-the-first-results). Add verified public social post URLs to the episode notes after publication.

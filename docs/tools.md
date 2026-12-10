@@ -11,7 +11,9 @@ python tools/install_obscura.py
 & '.\tools\runtime\obscura-0.2.8\obscura.exe' fetch 'https://example.com' --obey-robots --eval 'document.title'
 ```
 
-The browser returned `Example Domain` during validation. It also honored a robots restriction on the Instagram embed. Use the engine for public-source research. Sign into the social platforms through their usual account flows. [Obscura release and license](https://github.com/h4ckf0r0day/obscura/tree/v0.2.8)
+The browser returned `Example Domain` during validation. Its CLI honored a robots restriction on the Instagram embed. The [project configuration](../.codex/config.toml) starts the same binary as a native MCP server through stdio when Codex opens the trusted project root. The [Obscura research skill](../.agents/skills/obscura-research/SKILL.md) describes public-source research and ordinary form navigation. Eleven enabled tools cover reading public pages, interacting with visible controls, reloading a page, and screenshots. Obscura uses session-specific control references. Take a fresh snapshot after each interaction. [Pinned upstream skill](https://github.com/h4ckf0r0day/obscura/blob/v0.2.8/skills/obscura/SKILL.md) · [Release and license](https://github.com/h4ckf0r0day/obscura/tree/v0.2.8)
+
+The native MCP server reported version 0.2.8. All eleven configured tools were present in its tool list. A live check navigated to the example page, read its title, reloaded the same page, and read the title again.
 
 ## Editorial skills
 
