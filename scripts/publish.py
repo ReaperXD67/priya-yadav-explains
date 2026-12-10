@@ -8,13 +8,16 @@ import re
 import sqlite3
 import subprocess
 import sys
+import unicodedata
 from contextlib import closing, contextmanager
 from fractions import Fraction
 from pathlib import Path
+from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 PLATFORMS = ("youtube", "instagram")
 PUBLIC_RECEIPTS = ROOT / "video" / "public-receipts.json"
+PROJECT_OWNER = re.compile(r"(?<![\w-])reaperxd67(?![\w-])", re.IGNORECASE)
 
 # RFC 5646, section 2.1. Include irregular grandfathered tags separately.
 LANGUAGE_TAG = re.compile(r"""
@@ -49,6 +52,12 @@ def require(value, message):
     if not value:
         raise ValueError(message)
     return value
+
+
+def check_public_copy(text):
+    normalized = unicodedata.normalize("NFKC", unquote(text))
+    require(not PROJECT_OWNER.search(normalized),
+            "Public copy contains the project owner's personal GitHub account. Use the original source or an official channel link.")
 
 
 def private_dir():
@@ -129,12 +138,30 @@ def ledger():
             yield db
 
 
+def reel_shortcode(permalink):
+    url = urlsplit(permalink)
+    if url.scheme != "https" or url.netloc not in {"instagram.com", "www.instagram.com"}:
+        return None
+    match = re.fullmatch(r"/(?:[A-Za-z0-9_.]+/)?(?:reel|p)/([A-Za-z0-9_-]+)/?", url.path)
+    return match[1] if match else None
+
+
 def saved(db, digest, platform, public_receipts):
     row = db.execute("SELECT data FROM posts WHERE hash=? AND platform=?", (digest, platform)).fetchone()
     local = json.loads(row[0]) if row else {}
     receipt = public_receipts.get(digest, {}).get(platform)
     if receipt is None:
         return local
+    if platform == "instagram" and receipt.get("shortcode"):
+        shortcode = receipt["shortcode"]
+        require(receipt.get("account_handle") and reel_shortcode(receipt.get("permalink", "")) == shortcode,
+                "Invalid Reel receipt. Check its public account, shortcode and permalink.")
+        # A Reel shared in-app has a public shortcode. Only Meta can supply its Graph media ID.
+        if local.get("remote_id") and local.get("permalink"):
+            require(reel_shortcode(local["permalink"]) == shortcode,
+                    "Private and public receipts disagree about the Reel permalink.")
+            return {**receipt, **local}
+        return {**receipt, "phase": "published", "source": "public receipt"}
     require(receipt.get("remote_id") and receipt.get("account") and receipt.get("permalink"),
             "Incomplete public receipt. Check video/public-receipts.json before publishing.")
     if local.get("remote_id"):
@@ -146,7 +173,8 @@ def saved(db, digest, platform, public_receipts):
 
 def summary(state):
     return {k: v for k, v in state.items() if k in
-            {"phase", "account", "remote_id", "privacy", "upload_status", "permalink", "container", "published_on", "source"}}
+            {"phase", "account", "account_handle", "remote_id", "shortcode", "privacy", "upload_status",
+             "permalink", "container", "published_on", "source"}}
 
 
 def show(data):
@@ -155,13 +183,22 @@ def show(data):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("command", choices=("prepare", "status", "upload", "verify", "record", "release"))
-    cli.add_argument("manifest", type=Path)
+    cli.add_argument("command", choices=("prepare", "status", "upload", "verify", "record", "release", "check-copy"))
+    cli.add_argument("manifest", type=Path, help="Episode manifest, or a UTF-8 public-copy draft for check-copy")
     cli.add_argument("--platform", choices=PLATFORMS)
     cli.add_argument("--remote-id", help="Existing post ID for record")
     cli.add_argument("--confirmed-absent", action="store_true", help="For release after native verification")
     args = cli.parse_args()
+    if args.command == "check-copy":
+        check_public_copy(args.manifest.read_text(encoding="utf-8-sig"))
+        print("Public-copy check passed.")
+        return
     doc, path, digest = load_post(args.manifest)
+    if args.command in ("prepare", "upload"):
+        if args.command == "prepare" or args.platform == "youtube":
+            check_public_copy(doc["youtube"]["title"] + "\n" + doc["youtube"]["description"])
+        if args.command == "prepare" or args.platform == "instagram":
+            check_public_copy(doc["instagram"]["caption"])
     if args.command == "prepare":
         show({"sha256": digest, **probe(path, doc["instagram"].get("thumb_offset_ms", 0)), "title": doc["youtube"]["title"],
               **{k: doc["youtube"][k] for k in ("audio_language", "metadata_language") if k in doc["youtube"]},
@@ -184,14 +221,16 @@ def main():
                        (digest, platform, json.dumps(state)))
 
         if args.command == "release":
-            require(state and args.confirmed_absent and not state.get("remote_id"),
+            require(state and args.confirmed_absent and not (state.get("remote_id") or state.get("shortcode")),
                     "Release requires an unresolved receipt and --confirmed-absent after checking the platform.")
             db.execute("DELETE FROM posts WHERE hash=? AND platform=?", (digest, platform))
             show({"phase": "released"})
             return
-        if args.command == "upload" and state.get("remote_id"):
+        if args.command == "upload" and (state.get("remote_id") or state.get("shortcode")):
             show(summary(state))
             return
+        if args.command == "verify" and state.get("shortcode") and not state.get("remote_id"):
+            raise ValueError("This Reel has a public receipt. Use record --remote-id with its numeric Instagram Graph media ID to enable API verification.")
         import publish_services as api
         if args.command in ("record", "verify"):
             post_id = args.remote_id if args.command == "record" else state.get("remote_id")
@@ -199,6 +238,9 @@ def main():
             require(not state.get("remote_id") or post_id == state["remote_id"],
                     "This file already has a different recorded post.")
             observed = api.verify(platform, post_id)
+            if state.get("shortcode"):
+                require(reel_shortcode(observed.get("permalink", "")) == state["shortcode"],
+                        "The supplied Graph media ID resolves to another Reel.")
             save(phase="recorded", **observed)
         else:
             probe(path, doc["instagram"].get("thumb_offset_ms", 0))

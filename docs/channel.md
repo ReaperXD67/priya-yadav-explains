@@ -2,33 +2,50 @@
 
 The live YouTube channel is named **Priya Yadav**. Its handle is **@priyayadavexplains** and its channel ID is `UCKDsLvpSBpflea_DDS9EEDg`. Use this ID for `PRIYA_YOUTUBE_CHANNEL_ID` when connecting the publisher or analytics reader. [Public channel](https://www.youtube.com/@priyayadavexplains) · [Permanent channel URL](https://www.youtube.com/channel/UCKDsLvpSBpflea_DDS9EEDg)
 
-Instagram setup is pending. Use **Priya Yadav** for the Instagram Name field. The preferred handle is **@priyayadav**, with **@priya.yadav** or **@priyayadavexplains** as alternatives. Availability and the final profile URL still require confirmation in Instagram. [Instagram username guidance](https://help.instagram.com/513717858639392/)
+Instagram confirmed the **Priya Yadav** creator profile at **@priyayadavexplains** with the **Education** category displayed. [Instagram profile](https://www.instagram.com/priyayadavexplains/)
 
 ## Profile copy
 
-**Prepared Instagram bio**
+**Published Instagram bio**
 
-India aur duniya ki geopolitics, simple Hinglish mein. Maps, numbers aur original sources ke saath. — Priya
+```text
+Bharat ki rajneeti aur duniya ki geopolitics, Hinglish mein.
+Har Reel mein ek sawaal. Nakshon, aankdon aur asli dastavezon ke saath.
+```
 
 **Published YouTube description**
 
-Main Priya Yadav hoon. Yahan hum India aur duniya ki geopolitics aur Indian civics ko Hinglish mein samajhte hain. Har video ek sawaal se shuru hota hai. Maps, numbers aur original documents ki madad se uska jawab dhoondhte hain. Sources har episode ke saath milenge.
+```text
+Lok Sabha ki seats kaise tay hoti hain? Do deshon ke beech ek samundari raasta itna zaroori kyun ho jaata hai?
 
-The channel portrait and 2560 × 1440 banner were saved in YouTube Studio. Both use Priya’s supplied photograph with an AI-assisted studio-background edit. The name and face were checked in the banner’s mobile crop. Use the same portrait when setting up Instagram. [Profile portrait](../brand/priya-yadav-profile.jpg) · [YouTube banner](../brand/priya-yadav-banner.jpg)
+Main Priya Yadav hoon. Mere Hinglish Shorts mein hum Bharat ki rajneeti aur duniya ki geopolitics ko nakshon, aankdon aur asli dastavezon se samajhte hain. Sources har video ki description mein milenge.
+```
+
+**Published English YouTube translation**
+
+```text
+How are Lok Sabha seats decided? Why can one shipping route matter so much to two countries?
+
+I’m Priya Yadav. In my Hinglish Shorts, I use maps, numbers and original documents to explain Indian politics and world affairs. You’ll find the sources in each video description.
+```
+
+Both profiles displayed the 778 × 778 portrait from Priya’s high-resolution source when checked signed out on 10 December. At that check the Short's 48-pixel avatar and sound tile still showed the earlier cached image. YouTube also has the 2560 × 1440 banner. [Profile portrait](../brand/priya-yadav-profile.jpg) · [YouTube banner](../brand/priya-yadav-banner.jpg)
 
 ## Configure the accounts
 
-The YouTube profile description, first profile link and Home layout are published. The first Short went public on 10 December 2026 in the Education category. Studio's publication checks reported no issues. The Instagram Reel is pending. [First YouTube Short](https://www.youtube.com/shorts/weZwqWu7iwQ)
+The first Short and Reel went public on 10 December 2026. Studio shows Education → Concept overview and the option to display its like count enabled. The publication checks reported no issues. The Reel appears in the profile grid. [YouTube Short](https://www.youtube.com/shorts/weZwqWu7iwQ) · [Instagram Reel](https://www.instagram.com/priyayadavexplains/reel/DgxKRQxhOLN/)
 
 | Surface | Current setting or next action |
 | --- | --- |
 | YouTube Studio → Customization → Profile | The display name, handle and description above are live. When updating the artwork, preview desktop and mobile. On a 2560 × 1440 banner, keep essential text and faces inside the central **approximately 1544 × 423 px**, scaled from YouTube's published 1235 × 338 safe area at 2048 × 1152. [Channel branding](https://support.google.com/youtube/answer/10456525) |
-| YouTube profile links | **Episode sources** is published as the first link. Add the Instagram link when the profile URL is confirmed. Shorts description and comment URLs display as text. [Episode sources](https://github.com/ReaperXD67/priya-yadav-explains/blob/main/video/README.md#editorial-checks) · [Profile links](https://support.google.com/youtube/answer/2657964) · [Clickable surfaces](https://support.google.com/youtube/answer/13748639) |
+| YouTube profile links | Priya's Instagram is the only external profile link. Cite the original document and its publisher's URL in each episode description. Shorts description and comment URLs display as text. [Instagram profile](https://www.instagram.com/priyayadavexplains/) · [Clickable surfaces](https://support.google.com/youtube/answer/13748639) |
 | YouTube Studio → Customization → Home | The Home tab is enabled with the built-in **Shorts** section. Add a topic playlist when there are multiple episodes to browse. After a companion episode exists, a channel with advanced feature access can add it under **Content → Short → Related video**. This creates a clickable link in the player. [Channel layout](https://support.google.com/youtube/answer/3219384) · [Related videos](https://support.google.com/youtube/answer/14075157) |
+| YouTube Studio → Upload defaults | Browser uploads default to Education, Hindi video language, and Hindi title and description language. The option to display the like count is enabled. Check mobile and API uploads individually. [Upload defaults](https://support.google.com/youtube/answer/2660027) |
+| YouTube Studio → Languages | Studio marked the English title and description as published for the first Short. The signed-out surfaces sampled still showed the original Roman Hindi title with an English locale. [Published English metadata](../video/localizations.en.json) |
 | YouTube Studio → Subtitles | The first episode has Hindi audio. Its Hindi (Roman script) and English subtitle tracks were manually uploaded and confirmed published in Studio. For later episodes, use **Upload file → With timing** and review both tracks. [Episode files](../video/README.md) · [Subtitles](https://support.google.com/youtube/answer/2734796) |
 | YouTube app → Your videos → Short → Edit | Choose the frame at **0:59.2** for the first Short. It shows the proposed ceiling, Priya and the bill clause. Shorts use a frame from the video. For future eligible long-form uploads, desktop Studio offers a separate A/B test of up to three titles or thumbnails using watch time. [Shorts frame selection](https://support.google.com/youtube/answer/10343433) · [A/B test eligibility](https://support.google.com/youtube/answer/16391400) |
-| Instagram → Edit profile | Use a public Creator profile and the prepared bio. Link **Episode sources** and the confirmed YouTube channel under Links. Once the source link is live, captions can refer readers to it. Pin the published first Reel as an introduction. [Profile links](https://www.secure.facebook.com/business/learn/lessons/make-ig-posts) · [Profile pins](https://about.fb.com/ja/news/2022/06/grid_pinning_on_profile/) |
-| Instagram → Reel cover | Use the [59.2-second frame](../video/cover.jpg) from the same export. In a centered 3:4 preview, the earlier opening cover lost its proposal label. The updated frame keeps the bill citation, both numbers and the maximum-strength heading together. Preview the grid and full Reel on the phone. [Publisher settings](../video/post.json) |
+| Instagram → Edit profile | The Creator profile displays Education and the published bio above. The web editor directed website-link changes to the mobile app and offered no Reel pin control. The profile currently has no YouTube website link. [Instagram profile](https://www.instagram.com/priyayadavexplains/) |
+| Instagram → Reel cover | The Reel was shared with the 9:16 original and the prepared image from 59.2 seconds. Its centered crop keeps the bill citation, both numbers and the maximum-strength heading together. [Submitted cover](../video/cover.jpg) · [Instagram Reel](https://www.instagram.com/priyayadavexplains/reel/DgxKRQxhOLN/) |
 
 Instagram's Professional Dashboard includes its Best Practices hub. Inspect Account Status if recommendations appear restricted. Viewers in India can choose how much political content they receive from accounts they do not follow. Use the post's actual reach, alongside viewer retention, to evaluate distribution. [Professional Dashboard](https://about.fb.com/news/2024/10/best-practices-education-hub-creators-instagram/) · [Meta's India recommendations update](https://about.fb.com/news/2026/11/an-update-on-the-content-we-recommend-on-instagram-in-india/)
 

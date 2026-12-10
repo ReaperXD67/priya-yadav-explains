@@ -35,6 +35,8 @@ The implementation uses Graph v27.0. Set `PRIYA_IG_VERSION` when your Meta app r
 
 ## Publish and verify
 
+`prepare` checks the public title, description and caption for the project owner's personal GitHub account, and `upload` repeats the check for its chosen platform. To check a manual bio, profile link or Buffer caption, save just the proposed viewer-facing text in a UTF-8 file and run `python scripts/publish.py check-copy draft.txt`. Use Priya's verified channel links and direct original-source citations in those fields. Git remotes, release downloads and `PRIYA_VIDEO_URL` continue to serve the production workflow.
+
 ```powershell
 & $python scripts/publish.py upload video/post.json --platform youtube
 & $python scripts/publish.py verify video/post.json --platform youtube
@@ -54,7 +56,7 @@ To prepare another story, copy the manifest and edit `video`, YouTube title, des
 
 One publishing machine maintains the in-flight receipts and exclusive writer lock. The private state location is `%LOCALAPPDATA%\PriyaYadavPublishing` on Windows or `~/.local/state/PriyaYadavPublishing` on macOS/Linux. Set `PRIYA_STATE_DIR` to another private local directory if needed. Keep OAuth files, session URLs and SQLite databases out of shared folders and public Git. Use a single active writer across machines. To move an in-progress job, stop the writer, transfer its receipt database securely and reconnect the accounts.
 
-Confirmed public posts can also be recorded in the shared receipt file under the export's SHA-256 and platform. Include only the public account ID, post ID, permalink and publication date after verifying the owner and opening the post. On a fresh checkout with this episode's MP4 restored, `status` and `upload --platform youtube` report the existing Short even with an empty private ledger. The Instagram upload remains independent. A conflict between a completed private receipt and the public post ID stops the command for review. [Shared receipts](../video/public-receipts.json)
+Confirmed public posts can also be recorded in the shared receipt file under the export's SHA-256 and platform. With this episode's MP4 restored, `status` and `upload` return the published Short or Reel even when the private ledger is empty. The YouTube receipt stores the channel and video IDs. The Instagram receipt stores the profile handle, Reel URL and public shortcode. To enable authenticated verification and Insights for a Reel first shared in the app, retrieve its numeric Graph media ID from the owner's `/media?fields=id,permalink` response. The publisher accepts `record --remote-id` for this Reel only when the verified permalink matches its public shortcode. [Shared receipts](../video/public-receipts.json)
 
 The duplicate check uses the exact file SHA-256 and platform. Rerunning `upload` returns the existing post ID or resumes the saved session. A re-encode has a different hash. Check native post history before submitting a replacement. YouTube resumes at the byte offset it reports. Instagram polls the same container at one-minute intervals. If the final publish response was lost, check the profile before acting.
 

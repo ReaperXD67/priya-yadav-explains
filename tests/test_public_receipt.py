@@ -9,6 +9,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
@@ -29,9 +30,9 @@ class PublicReceiptTests(unittest.TestCase):
         self.manifest.write_text(json.dumps({"video": media.name, "sha256": self.digest,
             "youtube": {"title": "Test", "description": "Fixture", "made_for_kids": False},
             "instagram": {"caption": "Fixture"}}))
-        public = directory / "public.json"
-        public.write_text(json.dumps({self.digest: {"youtube": self.receipt}}))
-        self.enterContext(patch.object(publish, "PUBLIC_RECEIPTS", public))
+        self.public = directory / "public.json"
+        self.public.write_text(json.dumps({self.digest: {"youtube": self.receipt}}))
+        self.enterContext(patch.object(publish, "PUBLIC_RECEIPTS", self.public))
         self.enterContext(patch.dict(os.environ, {"PRIYA_STATE_DIR": str(directory / "private"), "PRIYA_VIDEO": str(media)}))
         self.enterContext(patch.dict(sys.modules, {"publish_services": None}))
 
@@ -63,6 +64,26 @@ class PublicReceiptTests(unittest.TestCase):
         with publish.ledger() as db:
             result = publish.saved(db, "f" * 64, "youtube", {self.digest: {"youtube": self.receipt}})
         self.assertEqual(result, {})
+
+    def test_shared_reel_skips_upload_and_requires_matching_graph_id(self):
+        reel = {"account_handle":"fixture", "shortcode":"ShortCode", "permalink":"https://www.instagram.com/fixture/reel/ShortCode/"}
+        self.public.write_text(json.dumps({self.digest: {"instagram":reel}}))
+        state = self.run_cli("upload", "--platform", "instagram")
+        self.assertEqual(state["shortcode"], "ShortCode")
+        self.assertNotIn("remote_id", state)
+        with self.assertRaisesRegex(ValueError, "numeric Instagram Graph media ID"):
+            self.run_cli("verify", "--platform", "instagram")
+        with self.assertRaisesRegex(ValueError, "unresolved receipt"):
+            self.run_cli("release", "--platform", "instagram", "--confirmed-absent")
+        observed = {"account":"99", "remote_id":"1234", "permalink":"https://www.instagram.com/p/OtherCode/"}
+        fake = SimpleNamespace(verify=lambda platform, post_id: observed)
+        with patch.dict(sys.modules, {"publish_services":fake}):
+            with self.assertRaisesRegex(ValueError, "another Reel"):
+                self.run_cli("record", "--platform", "instagram", "--remote-id", "1234")
+            observed["permalink"] = "https://www.instagram.com/reel/ShortCode/"
+            recorded = self.run_cli("record", "--platform", "instagram", "--remote-id", "1234")
+            self.assertEqual(recorded["remote_id"], "1234")
+        self.assertEqual(self.run_cli("status")["instagram"]["shortcode"], "ShortCode")
 
 
 if __name__ == "__main__":
