@@ -1,4 +1,4 @@
-"""Keep the project owner's personal GitHub identity out of viewer-facing fields."""
+"""Check editorial rules for viewer-facing profiles, titles, descriptions and captions."""
 
 import io
 import json
@@ -37,6 +37,13 @@ class PublicCopyTests(unittest.TestCase):
                 publish.check_public_copy(text)
         publish.check_public_copy("Sources: https://egazette.gov.in and https://github.com/example/open-data")
         publish.check_public_copy("https://www.youtube.com/@priyayadavexplains")
+
+    def test_retired_branding_in_public_copy(self):
+        devanagari_spellings = [f"हिंग{virama}लिश" for virama in ("्", "")]
+        for label in ("#ＨＩＮＧＬＩＳＨ", "Hing-lish", "Hing%6Cish", *devanagari_spellings):
+            with self.subTest(label=label), self.assertRaisesRegex(ValueError, "retired language label"):
+                publish.check_public_copy(f"{label} explainers")
+        publish.check_public_copy("Indian civics and geopolitics. Hindi and English subtitles available.")
 
     def test_manual_profile_and_upload_paths(self):
         with tempfile.TemporaryDirectory() as tmp:

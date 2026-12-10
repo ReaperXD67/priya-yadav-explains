@@ -1,5 +1,9 @@
 # Creator skills for YouTube and Instagram
 
+## Writing in Priya’s voice
+
+Write new public titles, article headings, captions and share cards in clear, conversational English. A short Hindi phrase can introduce a question or example when it sounds like Priya. Keep the essential answer, numbers, qualifications and calls to action clear to an English reader. A line such as “Farq kya hai? One figure counts elected seats. The other sets a cap.” shows how the two can work together. Keep language labels in platform and subtitle settings.
+
 ## YouTube title and cover review
 
 The project-local [yt-package skill](../.agents/skills/yt-package/SKILL.md) checks the title alongside the cover wording. Run it before exporting another cover or enter several title candidates in a UTF-8 file, one per line.

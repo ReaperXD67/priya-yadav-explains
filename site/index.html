@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf8f2">
+  <title>The Lok Sabha has 543 seats. Why do 550 and 850 matter? | Priya Yadav</title>
+  <meta name="description" content="India elects 543 Lok Sabha MPs. Priya Yadav explains the current cap of 550, the proposed cap of 850 and how Tamil Nadu’s 39 seats illustrate the bill’s formula.">
+  <meta name="author" content="Priya Yadav">
+  <link rel="canonical" href="https://priya-yadav-explains.vercel.app/">
+  <meta property="og:url" content="https://priya-yadav-explains.vercel.app/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:title" content="The Lok Sabha has 543 seats. Why do 550 and 850 matter?">
+  <meta property="og:description" content="The current seat count, the constitutional cap and a bill that would raise it. Priya Yadav works through the numbers with an example from Tamil Nadu.">
+  <meta property="og:site_name" content="Priya Yadav">
+  <meta property="og:image" content="https://priya-yadav-explains.vercel.app/seat-counts.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Lok Sabha seats explained. 543 elected seats, 550 current constitutional cap, 850 proposed cap.">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    :root {
+      --paper: #faf8f2;
+      --ink: #172a22;
+      --green: #265945;
+      --accent: #8e421f;
+      --muted: #4e5d53;
+      --rule: #b9c3b7;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.65 var(--sans); }
+    a { color: var(--green); text-decoration-thickness: .08em; text-underline-offset: .19em; }
+    a:hover { color: var(--accent); }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+    .skip { position: absolute; left: 1rem; top: -8rem; padding: .7rem 1rem; background: white; z-index: 2; }
+    .skip:focus { top: .6rem; }
+    .wrap { width: min(100% - 3rem, 72rem); margin-inline: auto; }
+    .mast { display: flex; align-items: center; justify-content: space-between; min-height: 5rem; gap: 1rem; border-bottom: 3px double var(--green); }
+    .brand { font: 700 clamp(1.5rem, 3vw, 2rem)/1.05 var(--serif); letter-spacing: -.055em; }
+    .mast nav, .watch { display: flex; align-items: center; flex-wrap: wrap; gap: 1.2rem; }
+    .mast a { font-size: .88rem; font-weight: 650; padding-block: .65rem; }
+    .hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(2rem, 5vw, 4.6rem); align-items: center; margin-block: clamp(2.2rem, 6vw, 4.8rem) 2.6rem; }
+    .kicker { margin: 0 0 .8rem; font-size: .77rem; line-height: 1.35; font-weight: 750; letter-spacing: .135em; text-transform: uppercase; color: var(--accent); }
+    h1, h2, h3, p, figure, dl, dd { margin: 0; }
+    h1, h2, h3 { font-family: var(--serif); }
+    h1 { font-size: clamp(2.5rem, 5.15vw, 4.8rem); font-weight: 500; letter-spacing: -.06em; line-height: 1.02; text-wrap: balance; }
+    .deck { margin-top: 1.25rem; color: var(--muted); font-size: clamp(1.04rem, 1.65vw, 1.3rem); max-width: 44ch; line-height: 1.5; }
+    .byline { margin-top: 1.2rem; display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .6rem; font-size: .88rem; color: var(--muted); }
+    .byline strong { color: var(--ink); }
+    figure img { display: block; width: 100%; height: auto; aspect-ratio: 1.65; object-fit: cover; }
+    figcaption { padding-top: .5rem; font-size: .77rem; line-height: 1.5; color: var(--muted); }
+    .numbers { border-block: 1px solid var(--rule); display: grid; grid-template-columns: repeat(3, 1fr); padding: 1.8rem 0; }
+    .number { padding-inline: clamp(1rem, 2.6vw, 2.25rem); border-inline-start: 1px solid var(--rule); }
+    .number:first-child { padding-inline-start: 0; border: 0; }
+    .number:last-child { padding-inline-end: 0; }
+    .number dt { font-weight: 700; line-height: 1.32; }
+    .number dt span { display: block; margin-bottom: .45rem; font: 500 clamp(3rem, 5.9vw, 5.3rem)/.98 var(--serif); color: var(--green); letter-spacing: -.055em; }
+    .number dd { color: var(--muted); margin-top: .5rem; font-size: .98rem; line-height: 1.55; }
+    .reading { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(15rem, 1fr); gap: clamp(2rem, 7vw, 6.5rem); margin-block: 3rem; }
+    h2 { font-size: clamp(1.65rem, 2.7vw, 2.4rem); font-weight: 500; line-height: 1.15; letter-spacing: -.04em; text-wrap: balance; }
+    .bodycopy p, aside p { margin-top: .75rem; }
+    .bodycopy section + section { margin-top: 2.1rem; }
+    .status { border-top: 4px solid var(--green); background: #eaf0e6; padding: 1.15rem 1.35rem 1.4rem; align-self: start; }
+    .status h2 { font-size: 1.5rem; }
+    .status time { font-weight: 700; }
+    .watch { gap: .65rem; margin-top: 1.1rem; }
+    .watch a { display: inline-flex; align-items: center; min-height: 2.8rem; padding: .45rem .85rem; border: 1px solid var(--green); border-radius: .25rem; font-size: .88rem; font-weight: 700; text-decoration: none; }
+    .watch a:first-child { color: white; background: var(--green); }
+    .watch a:hover { background: var(--ink); color: white; }
+    .share { margin-top: .75rem; }
+    .share button { color: var(--green); font: 650 .88rem var(--sans); text-decoration: underline; text-underline-offset: .2em; padding: .7rem 0; background: transparent; border: 0; cursor: pointer; }
+    .share output { font-size: .88rem; }
+    .share input { color: var(--ink); font: .88rem var(--sans); max-width: 100%; width: 23rem; padding: .6rem; border: 1px solid var(--green); }
+    .sources { border-top: 1px solid var(--rule); padding-block: 1.8rem 2.5rem; }
+    .sources h2 { font-size: 1.55rem; }
+    .sources ul { margin: .8rem 0 0; padding-left: 1.25rem; font-size: .95rem; }
+    .sources li + li { margin-top: .3rem; }
+    footer { background: var(--ink); color: var(--paper); }
+    footer .wrap { display: flex; justify-content: space-between; align-items: baseline; gap: .75rem 2rem; flex-wrap: wrap; padding-block: 1.2rem; }
+    footer a, footer a:hover { color: var(--paper); overflow-wrap: anywhere; }
+    footer a:focus-visible { outline-color: var(--paper); }
+    .sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+    @media (max-width: 52rem) {
+      .hero { grid-template-columns: 1fr; gap: 1.4rem; }
+      .hero img { aspect-ratio: 2.05; }
+      .reading { grid-template-columns: 1fr; gap: 1.75rem; }
+      .deck { max-width: 56ch; }
+    }
+    @media (max-width: 39rem) {
+      .wrap { width: calc(100% - 2.2rem); }
+      .mast { min-height: 4rem; }
+      .mast nav { gap: .8rem; }
+      .mast a { font-size: .82rem; }
+      .hero { margin-block: 1.8rem 1.5rem; }
+      .numbers { grid-template-columns: 1fr; padding: 0; }
+      .number, .number:first-child, .number:last-child { padding: 1.05rem 0; border: 0; }
+      .number + .number { border-top: 1px solid var(--rule); }
+      .number { display: grid; grid-template-columns: 4.9rem 1fr; column-gap: .7rem; align-items: center; }
+      .number dt { display: contents; }
+      .number dt span { grid-column: 1; grid-row: 1 / 3; font-size: 2.9rem; margin: 0; }
+      .number dd { grid-column: 2; margin-top: .2rem; font-size: .93rem; }
+      .reading { margin-block: 2rem; }
+    }
+    @media print {
+      body { background: white; color: black; font-size: 10pt; }
+      .wrap { width: 100%; }
+      .mast nav, .watch, .share, .skip { display: none; }
+      .hero { margin-block: 1rem; }
+      .hero img { max-height: 42mm; }
+      .reading { display: block; margin-block: 1rem; }
+      .status { margin-top: 1.25rem; }
+      .sources, .numbers, figure, .status { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#lekh">Skip to article</a>
+  <header class="mast wrap">
+    <span class="brand">Priya Yadav</span>
+    <nav aria-label="In this article"><a href="#episode">Video</a><a href="#sources">Sources</a></nav>
+  </header>
+  <main id="lekh" class="wrap">
+    <article aria-labelledby="title">
+      <header class="hero">
+        <div>
+          <p class="kicker">Parliament / Delimitation</p>
+          <h1 id="title">The Lok Sabha has 543 seats. Why do 550 and 850 matter?</h1>
+          <p class="deck"><span lang="hi-Latn">Farq kya hai?</span> One number tells you how many MPs we elect. The other two tell you how big the House can be today and how big it could be under the new bill.</p>
+          <p class="byline"><strong>Priya Yadav</strong><span aria-hidden="true">·</span><time datetime="2026-12-10">10 December 2026</time></p>
+        </div>
+        <figure>
+          <img src="lok-sabha.jpg" width="1600" height="779" alt="Curved rows of green seats face the Speaker’s chair in the Lok Sabha.">
+          <figcaption>The Lok Sabha chamber, New Delhi, May 2023. <a href="https://commons.wikimedia.org/wiki/File:View_of_Lok_Sabha_chamber_in_the_New_Parliament_building,_New_Delhi.jpg">Ministry of Parliamentary Affairs (GODL-India)</a>.</figcaption>
+        </figure>
+      </header>
+      <section aria-labelledby="numbers-heading">
+        <h2 class="sr" id="numbers-heading">What the three numbers mean</h2>
+        <dl class="numbers">
+          <div class="number">
+            <dt><span>543</span>Elected seats today</dt>
+            <dd>India has 543 Lok Sabha constituencies. Voters in each one elect a single member of Parliament.</dd>
+          </div>
+          <div class="number">
+            <dt><span>550</span>Current constitutional cap</dt>
+            <dd>Article 81 allows up to 530 seats for the states and 20 for the union territories. That gives the House room for 550 elected MPs.</dd>
+          </div>
+          <div class="number">
+            <dt><span>850</span>Proposed cap</dt>
+            <dd>Clause 4 of the Constitution (132nd Amendment) Bill would raise those limits to 815 for the states and 35 for the union territories.</dd>
+          </div>
+        </dl>
+      </section>
+      <div class="reading">
+        <div class="bodycopy">
+          <section>
+            <h2>How many seats would voters actually fill?</h2>
+            <p>Under the companion Delimitation Bill, each state and union territory would get 50% more Lok Sabha seats. If the calculation produces half a seat, the bill rounds it up to the next whole seat.</p>
+            <p><span lang="hi-Latn">Ek misaal lete hain.</span> Tamil Nadu has 39 seats today. Add half of 39 and you get 58.5, which rounds up to <strong>59 seats</strong>. PRS Legislative Research applied that formula across India and arrived at <strong>824 seats</strong>, within the proposed cap of 850.</p>
+          </section>
+          <section id="episode">
+            <h2>Where does women’s reservation fit in?</h2>
+            <p>Delimitation means redrawing constituency boundaries. A 2023 constitutional amendment provided for about one-third of Lok Sabha and state assembly seats to be reserved for women. Under the new bill, that reservation would begin after the first redrawing of boundaries once the amendment takes effect.</p>
+            <div class="watch" role="group" aria-label="Watch Priya’s video">
+              <a href="https://www.youtube.com/shorts/weZwqWu7iwQ" lang="en">Watch on YouTube</a>
+              <a href="https://www.instagram.com/priyayadavexplains/reel/DgxKRQxhOLN/" lang="en">Watch on Instagram</a>
+            </div>
+            <div class="share" hidden>
+              <button type="button" lang="en">Share this explainer</button>
+              <output aria-live="polite"></output>
+              <input type="url" readonly hidden aria-label="Article link to copy">
+            </div>
+          </section>
+        </div>
+        <aside class="status" aria-labelledby="status-heading">
+          <p class="kicker">Legislative update</p>
+          <h2 id="status-heading">Where the bill stood on 10 December</h2>
+          <p>The Lok Sabha passed the amendment bill on <time datetime="2026-12-01">1 December</time>. The Rajya Sabha followed on <time datetime="2026-12-03">3 December</time>. Chhattisgarh’s assembly ratified it on <time datetime="2026-12-09">9 December</time>.</p>
+          <p>Because the bill changes how states are represented in Parliament, at least half of India’s state legislatures must ratify it before it goes to the President for assent.</p>
+        </aside>
+      </div>
+      <section class="sources" id="sources" aria-labelledby="sources-heading">
+        <h2 id="sources-heading">Read the sources</h2>
+        <ul>
+          <li><a href="https://www.eci.gov.in/EBooks/atlas-2024/files/basic-html/page27.html">Election Commission of India’s atlas of the 543 constituencies</a></li>
+          <li><a href="https://cgvidhansabha.gov.in/hindi_new/satra/sixth_assembly/Eleventh/hindi_passed-132.pdf#page=2" hreflang="hi">Clause 4 of the amendment bill passed by Parliament</a> · Hindi PDF</li>
+          <li><a href="https://haryanaassembly.gov.in/wp-content/uploads/2026/12/The-Delimitation-Bill-2026-As-passed-by-the-HousesEng.pdf#page=6">The Delimitation Bill’s formula for allocating seats</a> · English PDF</li>
+          <li><a href="https://prsindia.org/billtrack/the-constitution-132nd-amendment-bill-2026">PRS Legislative Research’s state-by-state calculation and bill tracker</a></li>
+          <li><a href="https://cgvidhansabha.gov.in/hindi_new/satra/sixth_assembly/Eleventh/patrak1-09122026.pdf#page=8" hreflang="hi">Chhattisgarh Assembly proceedings from 9 December</a> · Hindi PDF</li>
+          <li><a href="https://newsonair.gov.in/rajya-sabha-secretariat-asks-state-legislatures-to-ratify-womens-reservation-bill-before-presidential-assent/">Akashvani’s report on state ratification and presidential assent</a></li>
+        </ul>
+      </section>
+    </article>
+  </main>
+  <footer><div class="wrap"><strong>Priya Yadav</strong><a href="mailto:priyayadavexplains@gmail.com" lang="en" aria-label="Business enquiries: priyayadavexplains@gmail.com">priyayadavexplains@gmail.com</a></div></footer>
+  <script>
+    const share = document.querySelector('.share');
+    if (location.protocol === 'https:' || location.protocol === 'http:') {
+      share.hidden = false;
+      share.querySelector('button').addEventListener('click', async () => {
+        const url = document.querySelector('link[rel="canonical"]').href;
+        const status = share.querySelector('output');
+        const manual = share.querySelector('input');
+        status.textContent = '';
+        manual.hidden = true;
+        if (navigator.share) {
+          try {
+            await navigator.share({title: document.title, url});
+            return;
+          } catch (error) {
+            if (error.name === 'AbortError') return;
+          }
+        }
+        try {
+          await navigator.clipboard.writeText(url);
+          status.textContent = 'Link copied.';
+        } catch {
+          status.textContent = 'Copy the link below.';
+          manual.value = url;
+          manual.hidden = false;
+          manual.focus();
+          manual.select();
+        }
+      });
+    }
+  </script>
+</body>
+</html>

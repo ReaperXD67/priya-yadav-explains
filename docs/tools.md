@@ -17,14 +17,14 @@ The native MCP server reported version 0.2.8. All eleven configured tools were p
 
 ## Editorial skills
 
-Eleven Instagram skills are installed in this project. Open the repository in a fresh Codex chat to discover them. The upstream collection contains thirteen entries at commit `d03c56bb598be770c60b201f94237e5d1a4268a6`. Each installed instruction file has been adapted for Priya's Hindi and Hinglish explainers. [Upstream repository and revision](https://github.com/Jakeschincariol/instagram-agent-skill/tree/d03c56bb598be770c60b201f94237e5d1a4268a6) · [MIT copyright and license](../.agents/skills/instagram-agent-skill-LICENSE.txt)
+Eleven Instagram skills are installed in this project. Open the repository in a fresh Codex chat to discover them. The upstream collection contains thirteen entries at commit `d03c56bb598be770c60b201f94237e5d1a4268a6`. Each installed instruction file has been adapted for Priya’s explainers. [Upstream repository and revision](https://github.com/Jakeschincariol/instagram-agent-skill/tree/d03c56bb598be770c60b201f94237e5d1a4268a6) · [MIT copyright and license](../.agents/skills/instagram-agent-skill-LICENSE.txt)
 
 | Upstream entry | Project decision | Example task |
 | --- | --- | --- |
 | [ig-plan](../.agents/skills/ig-plan/SKILL.md) | Installed | Plan one recording slot and a companion carousel, with the question, source, timezone and outstanding fact check. |
 | [ig-viral](../.agents/skills/ig-viral/SKILL.md) | Installed | Compare Reel views at 24 hours against each account's own 24-hour baseline. Retain the source and identify one editorial choice to test. |
 | [ig-reel](../.agents/skills/ig-reel/SKILL.md) | Installed | Write a sourced opening and time a first read of the script. |
-| [ig-human](../.agents/skills/ig-human/SKILL.md) | Installed as a spoken editing guide | Simplify a line in Hinglish while keeping the proposal qualifier, legal meaning and original attribution. Automatic character removal can change Indic text, so editing is manual. |
+| [ig-human](../.agents/skills/ig-human/SKILL.md) | Installed as a spoken editing guide | Shorten a spoken line while keeping the proposal qualifier, legal meaning and original attribution. Automatic character removal can change Indic text, so editing is manual. |
 | [ig-caption](../.agents/skills/ig-caption/SKILL.md) | Installed | Check the first line, legibility, topic hashtags and source context. Review Hindi hashtags manually. |
 | [ig-carousel](../.agents/skills/ig-carousel/SKILL.md) | Installed | Storyboard the three seat figures with a slide-level source and alt text for every visual. |
 | [ig-story](../.agents/skills/ig-story/SKILL.md) | Installed | Draft a viewer question, an answer frame and a link to the source. |

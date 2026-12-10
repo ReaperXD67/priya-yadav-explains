@@ -18,6 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PLATFORMS = ("youtube", "instagram")
 PUBLIC_RECEIPTS = ROOT / "video" / "public-receipts.json"
 PROJECT_OWNER = re.compile(r"(?<![\w-])reaperxd67(?![\w-])", re.IGNORECASE)
+RETIRED_LANGUAGE_LABEL = re.compile(r"(?<!\w)(?:hing[ -]?lish|हिंग्?लिश)(?!\w)", re.IGNORECASE)
 
 # RFC 5646, section 2.1. Include irregular grandfathered tags separately.
 LANGUAGE_TAG = re.compile(r"""
@@ -58,6 +59,8 @@ def check_public_copy(text):
     normalized = unicodedata.normalize("NFKC", unquote(text))
     require(not PROJECT_OWNER.search(normalized),
             "Public copy contains the project owner's personal GitHub account. Use the original source or an official channel link.")
+    require(not RETIRED_LANGUAGE_LABEL.search(normalized),
+            "Remove the retired language label from public copy. Introduce the subject directly.")
 
 
 def private_dir():

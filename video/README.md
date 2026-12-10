@@ -1,6 +1,6 @@
 # Lok Sabha delimitation | 543, 550 aur 850 mein farq kya hai?
 
-The first Priya Yadav episode explains delimitation, Lok Sabha representation and women's reservation in Hinglish. The opening identifies 850 as the proposed constitutional cap. The video dates its legislative status to 8 December 2026. Both post captions include the subsequent ratifications reported on 10 December.
+Priya Yadav’s first episode explains how delimitation connects Lok Sabha representation with women’s reservation. The opening identifies 850 as the proposed constitutional cap. The video dates its legislative status to 8 December 2026. Both post captions include the subsequent ratifications reported on 10 December.
 
 **Published on YouTube and Instagram, 10 December 2026.** Both accounts use **@priyayadavexplains**. YouTube Studio lists Hindi audio, Education → Concept overview, public like counts and both manually uploaded subtitle tracks. Its publication checks reported no issues. Studio also confirmed the English title and description as published. Instagram confirmed sharing the original 9:16 video, and the Reel was verified in the profile grid. [Watch the Short](https://www.youtube.com/shorts/weZwqWu7iwQ) · [Watch the Reel](https://www.instagram.com/priyayadavexplains/reel/DgxKRQxhOLN/) · [Public receipts](public-receipts.json)
 
@@ -10,6 +10,7 @@ The first Priya Yadav episode explains delimitation, Lok Sabha representation an
 | [cover.jpg](cover.jpg) | Frame at 59.2 seconds showing the proposed 550 → 850 ceiling and bill clause. Select it in the main YouTube mobile app. The Reel publisher uses 59,200 ms. The number, maximum-strength heading and bill citation remain visible in a centered 3:4 crop. |
 | [post.json](post.json) | YouTube title and description, Instagram caption and cover time, and SHA-256 of the prepared media file |
 | [English YouTube metadata](localizations.en.json) | Published localized title, “Lok Sabha delimitation \| Why do 543, 550 and 850 all matter?”, plus the English description, citations and credits |
+| [Companion article](https://priya-yadav-explains.vercel.app/) | Priya’s reader-facing explanation with the bill texts, a seat-count diagram and the dated legislative status. |
 | [Hindi subtitles in Roman script](delimitation.hi-Latn.srt) · [English subtitles](delimitation.en.srt) | Both timed tracks were uploaded manually and published on YouTube. The MP4 also carries Roman Hindi captions. |
 
 ## Editorial checks

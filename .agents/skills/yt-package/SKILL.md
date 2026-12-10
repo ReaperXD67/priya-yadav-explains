@@ -17,4 +17,6 @@ For multiple titles, replace `--title "VIDEO TITLE"` with the path to a UTF-8 fi
 
 The checker handles Roman Hindi and Devanagari. Its character cutoffs and scores are editorial prompts. Check the visible result on the intended surface. Leave out numbers that the story does not need. Use the channel's measured results for any performance claim.
 
+Apply the [voice guide](../../../docs/creator-skills.md#writing-in-priyas-voice) to new titles and covers. Lead with the subject in English. Keep any Hindi phrase short enough that the topic and qualifier are still clear at a glance.
+
 Provide the proposed title, cover wording and one reason they fit the episode. See [review and provenance](../../../docs/creator-skills.md).

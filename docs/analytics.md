@@ -2,6 +2,29 @@
 
 The offline reader accepts YouTube Studio CSV exports and one Instagram Insights snapshot per Reel. It produces a Markdown table or JSON with the observation window, source-row counts and per-post metrics. Keep raw exports in a private folder. Run these examples from the checkout root. Replace dates, paths and IDs with the actual export values.
 
+## Where did viewers find the first episode?
+
+The discovery log records a number from a **single post's** native insights with its platform, metric, time and traffic filter. The saved episode receipts identify the live Short and Reel automatically. This works offline with Python 3.11+. A new ledger prints `[]` until the owner records an observation.
+
+1. In YouTube Studio, open the specific Short's traffic-source breakdown. Read the **Shorts feed** or **YouTube search** row and note the report window. Choose **Organic** in the Organic & paid traffic filter when available. Use `organic-filtered` only if the displayed metric reflects that filter. [YouTube traffic sources and paid/organic filtering](https://support.google.com/youtube/answer/12220281)
+2. In Instagram, open the Reel's **View insights**. Record a source such as **Reels tab** or **Explore** only if it is explicitly shown in the views breakdown. For a non-follower share, check whether its denominator is **views** or **accounts reached**. A non-follower can arrive via an ad. If the breakdown combines traffic types, use `all-or-unknown`. Use `unpromoted` if the owner has confirmed there was no promotion; this records campaign history separately from a native organic filter. [Meta’s Insights guide](https://www.secure.facebook.com/business/learn/lessons/instagram-insights-course) · [Meta media metric definitions](https://developers.facebook.com/documentation/instagram-platform/reference/instagram-media/insights)
+
+For a **since-published**, organic-filtered YouTube source card and an Instagram since-published non-follower **views** card, enter the figures currently displayed:
+
+```powershell
+$feedPct = Read-Host 'Shorts feed percentage shown by Studio'
+python scripts/discovery.py record shorts-feed-views --window since-published --traffic organic-filtered --percent $feedPct
+$nonFollowerPct = Read-Host 'Non-follower percentage shown under Reel views'
+python scripts/discovery.py record nonfollower-views --window since-published --traffic all-or-unknown --percent $nonFollowerPct
+python scripts/discovery.py report
+```
+
+Use `--count N --total M` when both source and total are available from the same report. With a displayed percentage, `--percent P --total M` preserves the native percentage and the visible sample size without reconstructing counts. Use `--count N` when only the source count is visible. `--unavailable` records a missing or suppressed breakdown. The derived share is blank for a zero denominator. The observation time defaults to now (stored in UTC). To enter a prior reading, pass `--observed-at` with a time-zone offset and add `--approximate-time` if the observation time was estimated. Supply `--published-at` when the exact post timestamp is known to calculate age in hours. If the reporting window is absent, use `--window not-shown`.
+
+Use `first-24h` and `first-7d` for completed, fixed native windows. Keep a real-time `last-48h` or `last-60m` reading labeled with its actual rolling window. When comparing launch performance, match windows and traffic scopes and inspect each post's age. Shorts feed share describes a viewing surface. Instagram non-follower reach describes the people reached. Report these observations side by side with their units and denominator instead of using their difference to rank platforms.
+
+The observations are stored in `discovery.sqlite` in the [private publisher state directory](publishing.md#resume-or-reconcile). For context from other native cards, keep a dated note or export in `native-observations/` beside the database, with each card's own reporting window. Repeating an identical entry at the same timestamp is safe; use `--correct` for a corrected value at that same timestamp, window and traffic scope. `report --traffic organic-filtered` shows only confirmed native organic-filter readings. Run `record --help` for all supported metrics. Use `--manifest` on either subcommand for another episode with verified receipts. Native insights suffice for this log without an additional SDK or analytics service.
+
 ## YouTube Studio
 
 Open the channel's **Insights** page in YouTube Studio on desktop (formerly **Analytics**), then choose **Advanced Mode**. Select Shorts, the date range and the metrics you want. Export the current view as CSV. If Studio downloads a ZIP, extract the table CSV for a **Content** or **Date** breakdown. For a Date report limited to one Short, select the Short in Studio before exporting. [YouTube Insights](https://support.google.com/youtube/answer/9002587) · [Advanced Mode and exporting](https://support.google.com/youtube/answer/9717005)
