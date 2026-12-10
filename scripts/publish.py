@@ -14,6 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PLATFORMS = ("youtube", "instagram")
+PUBLIC_RECEIPTS = ROOT / "video" / "public-receipts.json"
 
 # RFC 5646, section 2.1. Include irregular grandfathered tags separately.
 LANGUAGE_TAG = re.compile(r"""
@@ -128,14 +129,24 @@ def ledger():
             yield db
 
 
-def saved(db, digest, platform):
+def saved(db, digest, platform, public_receipts):
     row = db.execute("SELECT data FROM posts WHERE hash=? AND platform=?", (digest, platform)).fetchone()
-    return json.loads(row[0]) if row else {}
+    local = json.loads(row[0]) if row else {}
+    receipt = public_receipts.get(digest, {}).get(platform)
+    if receipt is None:
+        return local
+    require(receipt.get("remote_id") and receipt.get("account") and receipt.get("permalink"),
+            "Incomplete public receipt. Check video/public-receipts.json before publishing.")
+    if local.get("remote_id"):
+        require(local["remote_id"] == receipt["remote_id"] and local.get("account", receipt["account"]) == receipt["account"],
+                "Private and public receipts disagree. Check the account and post IDs before continuing.")
+        return {**receipt, **local}
+    return {**receipt, "phase": "published", "source": "public receipt"}
 
 
 def summary(state):
     return {k: v for k, v in state.items() if k in
-            {"phase", "account", "remote_id", "privacy", "upload_status", "permalink", "container"}}
+            {"phase", "account", "remote_id", "privacy", "upload_status", "permalink", "container", "published_on", "source"}}
 
 
 def show(data):
@@ -159,12 +170,13 @@ def main():
         return
     if args.command != "status":
         require(args.platform, "Choose --platform youtube or instagram.")
+    public_receipts = json.loads(PUBLIC_RECEIPTS.read_text(encoding="utf-8-sig"))
     with ledger() as db:
         if args.command == "status":
-            show({p: summary(saved(db, digest, p)) or {"phase": "no local receipt"} for p in PLATFORMS})
+            show({p: summary(saved(db, digest, p, public_receipts)) or {"phase": "no local receipt"} for p in PLATFORMS})
             return
         platform = args.platform
-        state = saved(db, digest, platform)
+        state = saved(db, digest, platform, public_receipts)
 
         def save(**updates):
             state.update(updates)

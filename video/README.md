@@ -2,14 +2,14 @@
 
 The first Priya Yadav episode explains delimitation, Lok Sabha representation and women's reservation in Hinglish. The opening identifies 850 as the proposed constitutional cap. The video dates its legislative status to 8 December 2026. Both post captions include the subsequent ratifications reported on 10 December.
 
-**Publication status.** The YouTube channel is live. The first Short and Instagram Reel are awaiting verified public post URLs. The downloads below are the prepared media. [Priya Yadav on YouTube](https://www.youtube.com/@priyayadavexplains)
+**Published on YouTube, 10 December 2026.** The Short is publicly playable on **@priyayadavexplains**. YouTube Studio lists Hindi as the spoken language, Education as the category, and both manually uploaded subtitle tracks as published. Its publication checks reported no issues. The Instagram Reel is pending. [Watch the Short](https://www.youtube.com/shorts/weZwqWu7iwQ) · [Public receipt](public-receipts.json)
 
 | File | Use |
 | --- | --- |
 | [delimitation.mp4](https://github.com/ReaperXD67/priya-yadav-explains/releases/download/delimitation-v1/delimitation.mp4) | Finished 9:16 upload for both platforms. Save it as `video/delimitation.mp4` in a fresh clone. |
 | [cover.jpg](cover.jpg) | Frame at 59.2 seconds showing the proposed 550 → 850 ceiling and bill clause. Select it in the main YouTube mobile app. The Reel publisher uses 59,200 ms. The number, maximum-strength heading and bill citation remain visible in a centered 3:4 crop. |
 | [post.json](post.json) | YouTube title and description, Instagram caption and cover time, and SHA-256 of the prepared media file |
-| [Roman Hindi captions](delimitation.hi-Latn.srt) · [English subtitles](delimitation.en.srt) | Optional platform subtitle tracks. The MP4 itself carries Roman Hindi captions. |
+| [Hindi subtitles in Roman script](delimitation.hi-Latn.srt) · [English subtitles](delimitation.en.srt) | Both timed tracks were uploaded manually and published on YouTube. The MP4 also carries Roman Hindi captions. |
 
 ## Editorial checks
 
@@ -27,7 +27,7 @@ The music is “Deep Techno Ambience” by Alejandro Magaña (A. M.), Mixkit ite
 
 The distribution copy is 86,782,173 bytes, down from 257,101,222 bytes. It contains 4,238 frames at nominal 30 fps, 1080 × 1920 progressive H.264, 48 kHz stereo AAC and 141.29 seconds of media. The MP4 metadata precedes the media payload. FFmpeg decoded the entire file without errors and measured −14.1 LUFS integrated and −0.89 dBTP true peak. The first three flash frames were replaced with the following picture, and the proposed-cap label is visible throughout the 3.8-second hook. The cover comes directly from this export.
 
-Both subtitle tracks have 47 timed cues with at most two lines per cue. Representative frames and the cover were inspected. The platform transcodes, Content ID result and on-device playback require a live upload. [Meta Reel specifications](https://github.com/fbsamples/reels_publishing_apis/blob/main/insta_reels_publishing_api_sample/README.md)
+Both subtitle tracks have 47 timed cues with at most two lines per cue. Representative frames and the cover were inspected. YouTube's public player returned a playable result. The Instagram transcode and mobile preview still require a live Reel. [Meta Reel specifications](https://github.com/fbsamples/reels_publishing_apis/blob/main/insta_reels_publishing_api_sample/README.md)
 
 ### Recheck the subtitles
 
