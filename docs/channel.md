@@ -29,7 +29,7 @@ How are Lok Sabha seats decided? Why can one shipping route matter so much to tw
 I’m Priya Yadav. In my Hinglish Shorts, I use maps, numbers and original documents to explain Indian politics and world affairs. You’ll find the sources in each video description.
 ```
 
-Both profiles displayed the 778 × 778 portrait from Priya’s high-resolution source when checked signed out on 10 December. At that check the Short's 48-pixel avatar and sound tile still showed the earlier cached image. YouTube also has the 2560 × 1440 banner. [Profile portrait](../brand/priya-yadav-profile.jpg) · [YouTube banner](../brand/priya-yadav-banner.jpg)
+Both profiles displayed the 778 × 778 portrait from Priya’s high-resolution source when checked signed out on 10 December 2026. At about 18:11 IST, a signed-out check of the Short confirmed that its channel avatar and “See more videos using this sound” tile both displayed the matching 48 × 48 crop with teal corners. YouTube also has the 2560 × 1440 banner. [Profile portrait](../brand/priya-yadav-profile.jpg) · [YouTube Short](https://www.youtube.com/shorts/weZwqWu7iwQ) · [YouTube banner](../brand/priya-yadav-banner.jpg)
 
 ## Configure the accounts
 
