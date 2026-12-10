@@ -1,12 +1,14 @@
 # Priya Yadav
 
-Hinglish explainers about Indian civics and geopolitics. Use **Priya Yadav** as the public display name on both YouTube and Instagram. This workspace holds the channel artwork, episode research, platform-specific captions and publishing workflow.
+**Priya Yadav** covers Indian civics and geopolitics in Hinglish. Her YouTube channel is live at **@priyayadavexplains**. Its profile includes the channel description and an **Episode sources** link. The Home tab is enabled with YouTube’s built-in Shorts section. [YouTube channel](https://www.youtube.com/@priyayadavexplains)
 
 ![Priya Yadav’s channel banner](brand/priya-yadav-banner.jpg)
 
 ## First episode
 
 **543 seats aur 850 ka prastaav | Lok Sabha delimitation.** Priya explains the difference between the 543 elected seats, the pre-amendment ceiling of 550, and the proposed ceiling of 850. The 2:21 vertical cut includes Roman Hindi captions and a dated legislative update in the post copy. [Read the episode notes and sources](video/README.md) · [Download the video](https://github.com/ReaperXD67/priya-yadav-explains/releases/download/delimitation-v1/delimitation.mp4) · [Get the master](https://github.com/ReaperXD67/priya-yadav-explains/releases/tag/delimitation-v1)
+
+The first YouTube Short is awaiting a verified publication receipt. The Instagram account and first Reel are also pending.
 
 ## Use this checkout
 

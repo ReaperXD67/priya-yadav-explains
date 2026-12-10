@@ -2,6 +2,8 @@
 
 The first Priya Yadav episode explains delimitation, Lok Sabha representation and women's reservation in Hinglish. The opening identifies 850 as the proposed constitutional cap. The video dates its legislative status to 8 December 2026. Both post captions include the subsequent ratifications reported on 10 December.
 
+**Publication status.** The YouTube channel is live. The first Short and Instagram Reel are awaiting verified public post URLs. The downloads below are the prepared media. [Priya Yadav on YouTube](https://www.youtube.com/@priyayadavexplains)
+
 | File | Use |
 | --- | --- |
 | [delimitation.mp4](https://github.com/ReaperXD67/priya-yadav-explains/releases/download/delimitation-v1/delimitation.mp4) | Finished 9:16 upload for both platforms. Save it as `video/delimitation.mp4` in a fresh clone. |

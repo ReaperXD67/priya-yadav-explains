@@ -1,16 +1,16 @@
 # Priya Yadav
 
-Set the exact YouTube channel name and Instagram **Name** field to **Priya Yadav**. First choice for the @username on each platform is **@priyayadav**. If it is taken, try **@priya.yadav**, then **@priyayadavexplains** only if needed. Use a fallback once the platform accepts it.
+The live YouTube channel is named **Priya Yadav**. Its handle is **@priyayadavexplains** and its channel ID is `UCKDsLvpSBpflea_DDS9EEDg`. Use this ID for `PRIYA_YOUTUBE_CHANNEL_ID` when connecting the publisher or analytics reader. [Public channel](https://www.youtube.com/@priyayadavexplains) · [Permanent channel URL](https://www.youtube.com/channel/UCKDsLvpSBpflea_DDS9EEDg)
 
-**Public handle check, 10 December 2026.** Obscura opened YouTube’s exact handle URL and found an existing channel named Priya Yadav. Its ownership is unverified. Instagram’s robots rules blocked inspection of its exact profile URL, so the Instagram username’s availability is unknown. Neither handle was reserved in this check. [YouTube handle](https://www.youtube.com/@priyayadav) · [YouTube handle guidelines](https://support.google.com/youtube/answer/11585688) · [Instagram username guidance](https://help.instagram.com/513717858639392/)
+Instagram setup is pending. Use **Priya Yadav** for the Instagram Name field. The preferred handle is **@priyayadav**, with **@priya.yadav** or **@priyayadavexplains** as alternatives. Availability and the final profile URL still require confirmation in Instagram. [Instagram username guidance](https://help.instagram.com/513717858639392/)
 
 ## Profile copy
 
-**Instagram bio**
+**Prepared Instagram bio**
 
 India aur duniya ki geopolitics, simple Hinglish mein. Maps, numbers aur original sources ke saath. — Priya
 
-**YouTube description**
+**Published YouTube description**
 
 Main Priya Yadav hoon. Yahan hum India aur duniya ki geopolitics aur Indian civics ko Hinglish mein samajhte hain. Har video ek sawaal se shuru hota hai. Maps, numbers aur original documents ki madad se uska jawab dhoondhte hain. Sources har episode ke saath milenge.
 
@@ -18,13 +18,13 @@ Use the [profile portrait](../brand/priya-yadav-profile.jpg) on both accounts an
 
 ## Configure the accounts
 
-These settings take effect when saved on the live profiles.
+The YouTube profile description, first profile link and Home layout are published. The first Short and the first Instagram Reel are awaiting publication receipts.
 
-| Surface | Setting for launch |
+| Surface | Current setting or next action |
 | --- | --- |
-| YouTube Studio → Customization → Profile | Add the display name, handle, description, portrait and banner above. Preview desktop and mobile. On a 2560 × 1440 banner, keep essential text and faces inside the central **approximately 1544 × 423 px**, scaled from YouTube's published 1235 × 338 safe area at 2048 × 1152. [Channel branding](https://support.google.com/youtube/answer/10456525) |
-| YouTube profile links | Place **Episode sources** first, linking to the [public episode notes](https://github.com/ReaperXD67/priya-yadav-explains/blob/main/video/README.md#editorial-checks). Add the confirmed Instagram profile second. The first link is prominent on the channel. Shorts description and comment URLs display as text. [Profile links](https://support.google.com/youtube/answer/2657964) · [Clickable surfaces](https://support.google.com/youtube/answer/13748639) |
-| YouTube Studio → Customization → Home | Enable Home and feature the Shorts section. Add a topic playlist when there are multiple episodes to browse. After a companion episode exists, a channel with advanced feature access can add it under **Content → Short → Related video**. This creates a clickable link in the player. [Channel layout](https://support.google.com/youtube/answer/3219384) · [Related videos](https://support.google.com/youtube/answer/14075157) |
+| YouTube Studio → Customization → Profile | The display name, handle and description above are live. When updating the artwork, preview desktop and mobile. On a 2560 × 1440 banner, keep essential text and faces inside the central **approximately 1544 × 423 px**, scaled from YouTube's published 1235 × 338 safe area at 2048 × 1152. [Channel branding](https://support.google.com/youtube/answer/10456525) |
+| YouTube profile links | **Episode sources** is published as the first link. Add the Instagram link when the profile URL is confirmed. Shorts description and comment URLs display as text. [Episode sources](https://github.com/ReaperXD67/priya-yadav-explains/blob/main/video/README.md#editorial-checks) · [Profile links](https://support.google.com/youtube/answer/2657964) · [Clickable surfaces](https://support.google.com/youtube/answer/13748639) |
+| YouTube Studio → Customization → Home | The Home tab is enabled with the built-in **Shorts** section. Add a topic playlist when there are multiple episodes to browse. After a companion episode exists, a channel with advanced feature access can add it under **Content → Short → Related video**. This creates a clickable link in the player. [Channel layout](https://support.google.com/youtube/answer/3219384) · [Related videos](https://support.google.com/youtube/answer/14075157) |
 | YouTube Studio → Subtitles | For the first episode, set Hindi as the spoken language and add the supplied Roman Hindi and English SRTs with **Upload file → With timing**. Check the first number and the explanation of the bill with each track enabled. Browser upload defaults apply only to web uploads, so review the fields on an API or mobile upload. [Episode files](../video/README.md) · [Subtitles](https://support.google.com/youtube/answer/2734796) · [Upload defaults](https://support.google.com/youtube/answer/2660027) |
 | YouTube app → Your videos → Short → Edit | Choose the frame at **0:59.2** for the first Short. It shows the proposed ceiling, Priya and the bill clause. Shorts use a frame from the video. For future eligible long-form uploads, desktop Studio offers a separate A/B test of up to three titles or thumbnails using watch time. [Shorts frame selection](https://support.google.com/youtube/answer/10343433) · [A/B test eligibility](https://support.google.com/youtube/answer/16391400) |
 | Instagram → Edit profile | Use a public Creator profile and the prepared bio. Link **Episode sources** and the confirmed YouTube channel under Links. Once the source link is live, captions can refer readers to it. Pin the published first Reel as an introduction. [Profile links](https://www.secure.facebook.com/business/learn/lessons/make-ig-posts) · [Profile pins](https://about.fb.com/ja/news/2022/06/grid_pinning_on_profile/) |
