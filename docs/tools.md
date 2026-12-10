@@ -1,0 +1,53 @@
+# Browser, skills and publishing connections
+
+Reviewed on 10 December 2026.
+
+## Research in Obscura
+
+The project uses the standard Windows x64 release of Obscura 0.2.8. From the project root, Python 3.11 or newer can restore the browser on a new Windows machine. The installer checks the release archive SHA-256 and each extracted file. A second run verifies the installed copy. The unpacked engine stays under `tools/runtime/`.
+
+```powershell
+python tools/install_obscura.py
+& '.\tools\runtime\obscura-0.2.8\obscura.exe' fetch 'https://example.com' --obey-robots --eval 'document.title'
+```
+
+The browser returned `Example Domain` during validation. It also honored a robots restriction on the Instagram embed. Use the engine for public-source research. Sign into the social platforms through their usual account flows. [Obscura release and license](https://github.com/h4ckf0r0day/obscura/tree/v0.2.8)
+
+## Editorial skills
+
+Four project-local skills cover Reel scripts, caption linting, profile review and review of published metrics. Open this project in a fresh Codex chat to discover them. The Python programs also run directly.
+
+```powershell
+python -X utf8 .agents/skills/ig-reel/hookscore.py --hook "Why are there 543 elected Lok Sabha seats?" --json
+'Why are there 543 elected Lok Sabha seats?' | python -X utf8 .agents/skills/ig-reel/beats.py - --target 6 --json
+'India has 543 elected Lok Sabha seats. What determines those numbers? Save this explanation.' | python -X utf8 .agents/skills/ig-caption/caption.py - --keywords "Lok Sabha" --json
+```
+
+All three commands ran with Python's standard library. The sample caption passed the linter. The timing script estimated 2.91 seconds for the eight-word line at 165 words per minute. English-language pattern matches and prescribed scores are weak evidence for Hindi copy. Use the recorded timing and retention data from published episodes. The four instruction files have been adapted to this project. The Python and JSON files preserve the upstream versions. [Original skill source](https://github.com/Jakeschincariol/instagram-agent-skill/tree/d03c56bb598be770c60b201f94237e5d1a4268a6) · [Included MIT notice](../.agents/skills/instagram-agent-skill-LICENSE.txt)
+
+## Connect Instagram and YouTube over MCP
+
+Buffer's hosted service supports both platforms on its free plan. The [project MCP configuration](../.codex/config.toml) exposes account and channel lookup, post creation and editing, post status and metrics. Buffer OAuth applies to the entire connected Buffer account. Use the account that owns the Priya channels. [Buffer service](https://buffer.com/mcp) · [Tool definitions and access limits](https://developers.buffer.com/guides/integrations/mcp.html)
+
+1. In Buffer, connect Priya's YouTube channel and professional Instagram account through the providers' sign-in screens.
+2. Open this trusted project in Codex. Use the Buffer sign-in action or run `.\tools\codex-buffer.ps1 mcp login buffer` in PowerShell. The wrapper also works with `mcp get buffer --json` to inspect the connection settings. It supplies the project configuration directly to CLI versions that only consult user-level settings for the MCP management commands. OAuth credentials belong in the client's credential store. [Codex MCP setup](https://developers.openai.com/codex/mcp/)
+3. Use `get_account` and `list_channels` to confirm the publishing destinations. Buffer's post tools need a fetchable HTTPS video URL. Supply the verified file, Instagram Reel type and feed-sharing preference, and YouTube title and category. Use one publishing route for a given episode.
+4. Store the returned Buffer post IDs. Read `get_post` for both destinations. A queue or scheduling receipt records a future action. Check the sent status and the resulting platform links to establish publication.
+
+An unauthenticated MCP initialization request returned HTTP 401 with Buffer's OAuth discovery URL. The discovery document identified `https://auth.buffer.com` as its authorization server. Reading channels and publishing require the owner's authorization. [Buffer authentication and supported tools](https://developers.buffer.com/guides/integrations/mcp.html)
+
+## What the linked Reel establishes
+
+The public embed identifies @ai.with.hemant and describes a Claude workflow for planning one week of Instagram Reels. The caption directs viewers to the creator's bio for a guide. The public post metadata dates it to 6 December 2026. At inspection, the embed displayed 67,424 likes and 24,577 comments. Those counters measure reactions to the creator's post. They do not measure how other accounts performed after following the tutorial.
+
+The caption identifies no MCP provider or YouTube upload tool. The public profile and embed did not expose a guide URL or transcript in the rendered text available for inspection. The demonstrations inside the video and the identity of the connector remain unverified. Buffer's own documentation separately establishes the two-platform publishing workflow above. [Original Instagram post](https://www.instagram.com/p/DgnEpP1KMKP/) · [Public captioned embed](https://www.instagram.com/p/DgnEpP1KMKP/embed/captioned/) · [Creator profile](https://www.instagram.com/ai.with.hemant/)
+
+## Upstream decisions
+
+| Component | Version and license | Decision |
+| --- | --- | --- |
+| [Obscura](https://github.com/h4ckf0r0day/obscura/releases/tag/v0.2.8) | v0.2.8, 30 Nov 2026. Apache-2.0. | Adopt the standard archive. A portable engine and two runtime DLLs suffice. No Node install or system PATH change required. |
+| [Instagram agent skills](https://github.com/Jakeschincariol/instagram-agent-skill/tree/d03c56bb598be770c60b201f94237e5d1a4268a6) | d03c56b, 13 Sep 2026. MIT. Two commits on the inspected branch. | Adapt four of the thirteen skills. This adds offline editing tools without credentials or a network client. |
+| [Google API Python Client](https://github.com/googleapis/google-api-python-client/tree/d168b03d2c6786a788fd02aac66f6c54f3e5dec3) | d168b03, 8 Dec 2026. Apache-2.0. | Reference for YouTube's OAuth and media upload patterns. The official API supports video upload with metadata. [YouTube video upload](https://developers.google.com/youtube/data/reference/rest/v3/videos/insert) |
+| [Meta Reels publishing samples](https://github.com/fbsamples/reels_publishing_apis/tree/7bf98f94e75d841ecc9612c0061881d1d713c6bd) | 7bf98f9, 17 Sep 2026. Custom license restricted to use with Facebook services and APIs. | Reference only. Consult current Meta documentation for the selected login type, permission names, and container lifecycle. [Content publishing](https://developers.facebook.com/documentation/instagram-platform/content-publishing) |
+| [Self-hosted Instagram MCP](https://github.com/pratikgh0se/instagram-mcp/tree/8d76f6c924f0424e56923a2911183170a8d3144a) | 8d76f6c, 2 Nov 2026. MIT. Node 22.13+, MCP SDK and Zod. | Defer. It adds an Instagram-only server and developer credentials. The hosted Buffer connection covers both requested platforms. |

@@ -1,0 +1,173 @@
+"""Prepare a vertical MP4 and submit it to the owner's YouTube or Instagram account."""
+
+import argparse
+import hashlib
+import json
+import os
+import sqlite3
+import subprocess
+import sys
+from contextlib import closing, contextmanager
+from fractions import Fraction
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+PLATFORMS = ("youtube", "instagram")
+
+
+def require(value, message):
+    if not value:
+        raise ValueError(message)
+    return value
+
+
+def private_dir():
+    base = Path(os.environ.get("LOCALAPPDATA") or (Path.home() / ".local" / "state"))
+    path = Path(os.environ.get("PRIYA_STATE_DIR", base / "PriyaYadavPublishing")).resolve()
+    require(not path.is_relative_to(ROOT), "Keep PRIYA_STATE_DIR outside the repository.")
+    path.mkdir(mode=0o700, parents=True, exist_ok=True)
+    return path
+
+
+def load_post(manifest):
+    doc = json.loads(manifest.read_text(encoding="utf-8-sig"))
+    path = (manifest.parent / os.environ.get("PRIYA_VIDEO", doc["video"])).resolve()
+    require(path.is_file(), "Video missing. Place the export beside the manifest or set PRIYA_VIDEO.")
+    yt, ig = doc["youtube"], doc["instagram"]
+    for value, label, maximum in ((yt["title"], "Title", 100), (ig["caption"], "Caption", 2200)):
+        require(isinstance(value, str) and value.strip() and len(value) <= maximum,
+                f"{label} must be nonempty and at most {maximum} characters.")
+    require(isinstance(yt["description"], str) and len(yt["description"].encode("utf-8")) <= 5000,
+            "YouTube description exceeds 5,000 bytes or is invalid.")
+    require(not any(c in yt["title"] + yt["description"] for c in "<>"),
+            "YouTube title and description may not contain angle brackets.")
+    require(type(yt["made_for_kids"]) is bool, "Set youtube.made_for_kids to true or false.")
+    for section, field in ((yt, "contains_synthetic_media"), (ig, "is_ai_generated")):
+        if field in section:
+            require(type(section[field]) is bool, f"{field} must be true or false.")
+    if "thumb_offset_ms" in ig:
+        require(type(ig["thumb_offset_ms"]) is int and ig["thumb_offset_ms"] >= 0,
+                "instagram.thumb_offset_ms must be a nonnegative integer.")
+    with path.open("rb") as source:
+        digest = hashlib.file_digest(source, "sha256").hexdigest()
+    if "sha256" in doc:
+        require(doc["sha256"] == digest, "File differs from the manifest's SHA-256.")
+    return doc, path, digest
+
+
+def probe(path, thumb_offset_ms=0):
+    result = subprocess.run(["ffprobe", "-v", "error", "-show_streams", "-show_format",
+                             "-of", "json", str(path)], capture_output=True, check=True)
+    metadata = json.loads(result.stdout)
+    streams = metadata["streams"]
+    videos = [s for s in streams if s["codec_type"] == "video" and not s["disposition"]["attached_pic"]]
+    audios = [s for s in streams if s["codec_type"] == "audio"]
+    require(len(videos) == len(audios) == 1, "Expected one video stream and one audio stream.")
+    v, a = videos[0], audios[0]
+    duration = float(metadata["format"]["duration"])
+    fps = float(Fraction(v["avg_frame_rate"]))
+    require("mp4" in metadata["format"]["format_name"].split(",") and path.suffix.lower() == ".mp4",
+            "Export as MP4.")
+    require(v["codec_name"] == "h264" and a["codec_name"] == "aac",
+            "Use H.264 video and AAC audio for this cross-platform workflow.")
+    require(0 < v["width"] <= v["height"] and v["width"] <= 1920,
+            "Use square or vertical frames, up to 1920 pixels wide.")
+    require(3 <= duration <= 180 and 23 <= fps <= 60.001,
+            "Use 3–180 seconds at 23–60 fps for this workflow.")
+    require(thumb_offset_ms < duration * 1000, "Instagram thumbnail time falls outside the video.")
+    require(path.stat().st_size <= 1_000_000_000, "Export a file smaller than 1 GB.")
+    return {"width": v["width"], "height": v["height"], "seconds": duration, "fps": round(fps, 3),
+            "video_codec": v["codec_name"], "audio_codec": a["codec_name"], "bytes": path.stat().st_size}
+
+
+@contextmanager
+def ledger():
+    home = private_dir()
+    # A separate SQLite transaction acts as a cross-process mutex. OS process exit releases it.
+    with closing(sqlite3.connect(home / "writer.lock.sqlite", timeout=1)) as lock:
+        try:
+            lock.execute("BEGIN EXCLUSIVE")
+        except sqlite3.OperationalError as exc:
+            raise ValueError("Another publisher holds the local ledger. Retry when it finishes.") from exc
+        with closing(sqlite3.connect(home / "receipts.sqlite", isolation_level=None)) as db:
+            db.execute("CREATE TABLE IF NOT EXISTS posts (hash TEXT, platform TEXT, data TEXT NOT NULL,"
+                       " PRIMARY KEY(hash,platform))")
+            yield db
+
+
+def saved(db, digest, platform):
+    row = db.execute("SELECT data FROM posts WHERE hash=? AND platform=?", (digest, platform)).fetchone()
+    return json.loads(row[0]) if row else {}
+
+
+def summary(state):
+    return {k: v for k, v in state.items() if k in
+            {"phase", "account", "remote_id", "privacy", "upload_status", "permalink", "container"}}
+
+
+def show(data):
+    print(json.dumps(data, indent=2, ensure_ascii=True))
+
+
+def main():
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("command", choices=("prepare", "status", "upload", "verify", "record", "release"))
+    cli.add_argument("manifest", type=Path)
+    cli.add_argument("--platform", choices=PLATFORMS)
+    cli.add_argument("--remote-id", help="Existing post ID for record")
+    cli.add_argument("--confirmed-absent", action="store_true", help="For release after native verification")
+    args = cli.parse_args()
+    doc, path, digest = load_post(args.manifest)
+    if args.command == "prepare":
+        show({"sha256": digest, **probe(path, doc["instagram"].get("thumb_offset_ms", 0)), "title": doc["youtube"]["title"],
+              "description_bytes": len(doc["youtube"]["description"].encode()),
+              "caption_characters": len(doc["instagram"]["caption"])})
+        return
+    if args.command != "status":
+        require(args.platform, "Choose --platform youtube or instagram.")
+    with ledger() as db:
+        if args.command == "status":
+            show({p: summary(saved(db, digest, p)) or {"phase": "no local receipt"} for p in PLATFORMS})
+            return
+        platform = args.platform
+        state = saved(db, digest, platform)
+
+        def save(**updates):
+            state.update(updates)
+            db.execute("INSERT OR REPLACE INTO posts VALUES (?,?,?)",
+                       (digest, platform, json.dumps(state)))
+
+        if args.command == "release":
+            require(state and args.confirmed_absent and not state.get("remote_id"),
+                    "Release requires an unresolved receipt and --confirmed-absent after checking the platform.")
+            db.execute("DELETE FROM posts WHERE hash=? AND platform=?", (digest, platform))
+            show({"phase": "released"})
+            return
+        if args.command == "upload" and state.get("remote_id"):
+            show(summary(state))
+            return
+        import publish_services as api
+        if args.command in ("record", "verify"):
+            post_id = args.remote_id if args.command == "record" else state.get("remote_id")
+            require(post_id, "Provide the existing post ID for record, or record the post first for verify.")
+            require(not state.get("remote_id") or post_id == state["remote_id"],
+                    "This file already has a different recorded post.")
+            observed = api.verify(platform, post_id)
+            save(phase="recorded", **observed)
+        else:
+            probe(path, doc["instagram"].get("thumb_offset_ms", 0))
+            method = api.upload_youtube if platform == "youtube" else api.upload_instagram
+            key = hashlib.sha256(json.dumps(doc[platform], sort_keys=True).encode()).hexdigest()
+            require(state.get("metadata_hash", key) == key, "Restore the original metadata for this in-flight post.")
+            method(path, doc[platform], digest, state, lambda **updates: save(metadata_hash=key, **updates))
+        show(summary(state))
+
+
+if __name__ == "__main__":
+    os.umask(0o077)
+    try:
+        main()
+    except ModuleNotFoundError as exc:
+        sys.exit(f"Missing {exc.name}. Install requirements-publish.txt in the publishing environment.")
+    except (ValueError, KeyError, OSError, subprocess.CalledProcessError, sqlite3.Error) as exc:
+        sys.exit(str(exc))

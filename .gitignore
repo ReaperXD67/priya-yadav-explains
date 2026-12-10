@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+*.sqlite*
+*.db
+client_secret*.json
+*oauth*token*.json
+video/*.mp4
