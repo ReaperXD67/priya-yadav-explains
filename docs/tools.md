@@ -55,7 +55,21 @@ Buffer's hosted service supports both platforms on its free plan. The [project M
 3. Use `get_account` and `list_channels` to confirm the publishing destinations. Put the fetchable HTTPS video URL in Buffer's media-source field. The viewer-facing title, description and caption come from the checked episode manifest. Attach original publisher citations when relevant. For copy edited in Buffer, run `python scripts/publish.py check-copy draft.txt` on the final text. Supply the Instagram Reel type and feed-sharing preference and the YouTube category. Use one publishing route for a given episode.
 4. Store the returned Buffer post IDs. Read `get_post` for both destinations. A queue or scheduling receipt records a future action. Check the sent status and the resulting platform links to establish publication.
 
-An unauthenticated MCP initialization request returned HTTP 401 with Buffer's OAuth discovery URL. The discovery document identified `https://auth.buffer.com` as its authorization server. Reading channels and publishing require the owner's authorization. [Buffer authentication and supported tools](https://developers.buffer.com/guides/integrations/mcp.html)
+### On-demand Buffer insights
+
+On 10 December 2026, authenticated `get_account` verified Priya’s owner workspace and `list_channels` returned two connected, unlocked channels: Instagram **@priyayadavexplains** and YouTube **Priya Yadav**. Both original videos were published before the Buffer connection. Buffer returned each as `sent` with `via: network`, matching the platform post ID and saved text. The existing Free account returned per-post and per-channel metrics for that day. [Published episode receipts](../video/public-receipts.json)
+
+- **Instagram Reel** — The per-post response included views, reach, saves, shares, reactions, comments, engagement rate, total time watched and average time watched. Its refresh timestamp was 14:12:22 UTC. Preserve the units in the returned metric descriptions when interpreting watch time.
+- **YouTube Short** — The per-post response included views, reactions, comments and engagement rate. Its refresh timestamp was 14:15:58 UTC. [Native discovery and retention reports](analytics.md)
+
+From the project root, start Codex with only Buffer’s five read tools enabled:
+
+```powershell
+.\tools\codex-buffer.ps1 read-only mcp get buffer --json
+.\tools\codex-buffer.ps1 read-only
+```
+
+Ask for Priya’s current Buffer report. Verify the owner with `get_account`, then call `list_channels` for that organization. For each verified channel, use `list_posts` with its channel ID and status `sent`, then `get_post` with `includeMetrics=true`. Match the external post link to the public receipt before assigning metrics. Report the metric refresh time alongside the values. Query `get_aggregated_post_metrics` separately by channel and attach its date range. The aggregate can cover multiple posts. Buffer refreshes metrics daily and limits the start of a Free-plan aggregate to the last 31 days. Native-only metrics, such as Shorts-feed views and non-follower view share, remain available through the private observation workflow when recorded. [Buffer tool definitions and limits](https://developers.buffer.com/guides/integrations/mcp.html)
 
 ## What the linked Reel establishes
 

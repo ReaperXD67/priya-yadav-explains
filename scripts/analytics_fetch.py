@@ -9,7 +9,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from analytics import parse_date
-from publish import ROOT, private_dir, require
+from publish import ROOT, private_dir, reel_shortcode, require
 from publish_services import YOUTUBE, env, http, ok
 
 
@@ -37,15 +37,17 @@ def youtube_token(connect):
     return creds.token
 
 
-def youtube(post, start, end, connect=False):
+def youtube(post, start, end, connect=False, expected_channel=None):
     require(re.fullmatch(r"[A-Za-z0-9_-]{11}", post), "Supply the 11-character YouTube video ID.")
     require(start <= end, "End date must be on or after start date.")
-    expected = env("PRIYA_YOUTUBE_CHANNEL_ID")
+    expected = expected_channel or env("PRIYA_YOUTUBE_CHANNEL_ID")
     headers = {"Authorization": "Bearer " + youtube_token(connect)}
     channels = get(YOUTUBE + "/channels", headers, part="id", mine="true").get("items", [])
     require([c["id"] for c in channels] == [expected], "The token is connected to a different channel.")
     videos = get(YOUTUBE + "/videos", headers, part="snippet", id=post).get("items", [])
     require(videos and videos[0]["snippet"]["channelId"] == expected, "Video is missing or belongs to another channel.")
+    if expected_channel:
+        require(len(videos) == 1 and videos[0].get("id") == post, "The video ID does not match the verified Short.")
     metrics = "views,engagedViews,estimatedMinutesWatched,averageViewDuration,averageViewPercentage,shares"
     params = dict(ids="channel==MINE", startDate=start.isoformat(), endDate=end.isoformat(), dimensions="day",
                   filters="video==" + post, metrics=metrics, sort="day", maxResults=200)
@@ -67,8 +69,26 @@ def youtube(post, start, end, connect=False):
     return rows
 
 
-def instagram(post):
-    require(re.fullmatch(r"[0-9]+", post), "Supply the Reel's numeric media ID.")
+def find_reel(base, account, headers, shortcode):
+    cursor = {}
+    for _ in range(5):
+        page = get(base + account + "/media", headers, fields="id,permalink,media_product_type", limit=50, **cursor)
+        for media in page.get("data", []):
+            if media.get("media_product_type") == "REELS" and reel_shortcode(media.get("permalink") or "") == shortcode:
+                media_id = str(media.get("id", ""))
+                require(re.fullmatch(r"[0-9]+", media_id), "Meta returned an invalid media ID.")
+                return media_id
+        paging = page.get("paging", {})
+        after = paging.get("cursors", {}).get("after")
+        if not paging.get("next") or not after or cursor.get("after") == after:
+            break
+        cursor = {"after": after}
+    raise ValueError("The verified Reel was absent from the recent media pages. Supply its Graph media ID.")
+
+
+def instagram(post, expected_shortcode=None, expected_username=None):
+    require((post is None and expected_shortcode) or (isinstance(post, str) and re.fullmatch(r"[0-9]+", post)),
+            "Supply the Reel's numeric media ID.")
     account = env("PRIYA_IG_ACCOUNT_ID")
     version = os.getenv("PRIYA_IG_VERSION", "v27.0")
     mode = os.getenv("PRIYA_IG_LOGIN", "instagram")
@@ -77,11 +97,18 @@ def instagram(post):
     headers = {"Authorization": "Bearer " + env("PRIYA_IG_INSIGHTS_TOKEN")}
     base = f"https://graph.{mode}.com/{version}/"
     profile = get(base + account, headers, fields="id,username")
+    username = expected_username or env("PRIYA_IG_USERNAME")
     require(str(profile.get("id")) == account and str(profile.get("username", "")).casefold() ==
-            env("PRIYA_IG_USERNAME").lstrip("@").casefold(), "Instagram account differs from the configured profile.")
-    media = get(base + post, headers, fields="id,owner,media_product_type")
+            username.lstrip("@").casefold(), "Instagram account differs from the configured profile.")
+    if post is None:
+        post = find_reel(base, account, headers, expected_shortcode)
+    fields = "id,owner,media_product_type" + (",permalink" if expected_shortcode else "")
+    media = get(base + post, headers, fields=fields)
     require(str(media.get("owner", {}).get("id")) == account and media.get("media_product_type") == "REELS",
             "This media is not a Reel owned by the configured account.")
+    if expected_shortcode:
+        require(str(media.get("id")) == post and reel_shortcode(media.get("permalink") or "") == expected_shortcode,
+                "The Graph media ID or permalink does not match the verified Reel.")
     wanted = {"views":"views", "reach":"reach", "shares":"shares", "saved":"saves"}
     result = get(base + post + "/insights", headers, metric=",".join(wanted))
     metrics = {}

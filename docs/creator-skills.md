@@ -1,5 +1,25 @@
 # Creator skills for YouTube and Instagram
 
+Open the checkout in Codex and name the skill in a request. The project includes 22 skills. This guide covers editorial and analytics workflows. The [tools guide](tools.md) describes the other Instagram skills and Obscura.
+
+## Channel management and analysis
+
+| Skill | Use it for |
+| --- | --- |
+| [channel-metrics](../.agents/skills/channel-metrics/SKILL.md) | Read a dated, per-post report with the source, window, denominator and data age for each measure. It also identifies which metrics require a current authorized API read. |
+| [episode-experiments](../.agents/skills/episode-experiments/SKILL.md) | Choose one variable on future clips and specify an outcome, guardrail, comparison window and evidence threshold in advance. |
+| [traffic-attribution](../.agents/skills/traffic-attribution/SKILL.md) | Read native discovery surfaces and assess which, if any, external referrals the available evidence identifies. |
+| [watch-page-seo](../.agents/skills/watch-page-seo/SKILL.md) | Check whether readers and crawlers can reach the live watch page and its player, including from the article on a phone. |
+| [video-structured-data](../.agents/skills/video-structured-data/SKILL.md) | Reconcile the visible video, public receipt, JSON-LD, thumbnail and video sitemap. |
+| [editorial-topic-research](../.agents/skills/editorial-topic-research/SKILL.md) | Rank specific viewer questions by available primary evidence, observed interest, editorial value and production effort. |
+| [community-distribution](../.agents/skills/community-distribution/SKILL.md) | Check a community’s rules, prepare a disclosed contribution and decide whether a link helps answer the reader’s question. |
+
+From the checkout root, run `python scripts/channel_review.py --format json` for saved observations and `python -m unittest discover -s tests -p test_watch_page.py` for the search metadata checks. The [analytics guide](analytics.md) describes the native metric definitions. The [creator MCP](creator-mcp.md) provides the account-verified read tools.
+
+These seven project skills adapt Corey Haines’s MIT-licensed `marketingskills` workflows for analytics, A/B testing, attribution, SEO audit, schema, content strategy and community marketing. The pinned archive dated 9 December 2026 was reviewed on 10 December. The seven source instruction files and original license matched the archive byte for byte. The adaptations reuse this project’s existing commands and add no runtime dependencies. Each skill links to its pinned source and the original license. [Upstream revision](https://github.com/coreyhaines31/marketingskills/tree/e3c5fbbd53ff1d45fd9e868025a78f23064383e3) · [MIT notice](../.agents/skills/marketingskills-LICENSE.txt)
+
+Codex’s `skills/list` returned all seven new skills with repository scope and enabled status. All seven passed the official local skill validator and every local reference resolved. With two synthetic views and a displayed 100% non-follower share, the reader retained the denominator, left the unreported count unknown and found no prior comparison. The completed-24-hour filter correctly excluded that lifetime reading.
+
 ## Writing in Priya’s voice
 
 Write new public titles, article headings, captions and share cards in clear, conversational English. A short Hindi phrase can introduce a question or example when it sounds like Priya. Keep the essential answer, numbers, qualifications and calls to action clear to an English reader. A line such as “Farq kya hai? One figure counts elected seats. The other sets a cap.” shows how the two can work together. Keep language labels in platform and subtitle settings.
@@ -14,7 +34,7 @@ python .agents/skills/yt-package/title.py --title "Lok Sabha delimitation | 543,
 
 The checker reports length, repeated words, number use and a rough mobile prefix. The published original title names the topic first and asks what the three figures mean. A cover showing the proposed limit can supply the visual context. The output score is an editorial heuristic. Actual reach and retention come from [channel analytics](analytics.md). The skill can be invoked when opening this checkout in a fresh Codex turn.
 
-## Provenance
+## Title skill provenance
 
 Installed with Codex's skill installer on 10 December 2026. The source is UtilLayer and Jake Schincariol's YouTube-specific project, release v1.2.0 (29 October 2026), pinned to `e0ac1e7476e71bed780a6e2ae19a929e40146c87`. The installed subtree contains the skill instructions, a Python standard-library CLI and the upstream MIT license. The original two files matched the downloaded revision byte-for-byte before adaptation. The CLI reads the supplied copy or a user-selected local text file and writes to standard output. It has no network, subprocess, credential or package-install code. [Pinned source](https://github.com/utillayer/youtube-agent-skill/tree/e0ac1e7476e71bed780a6e2ae19a929e40146c87/skills/yt-package) · [License](../.agents/skills/yt-package/LICENSE)
 

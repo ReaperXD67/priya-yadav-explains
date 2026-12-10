@@ -1,6 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://priya-yadav-explains.vercel.app/</loc>
+  </url>
+  <url>
+    <loc>https://priya-yadav-explains.vercel.app/watch/lok-sabha-delimitation/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/weZwqWu7iwQ/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>Lok Sabha delimitation | Why do 543, 550 and 850 all matter?</video:title>
+      <video:description>Priya Yadav explains the difference between elected seats and the constitutional cap, and how redrawing constituencies connects to seats reserved for women.</video:description>
+      <video:player_loc>https://www.youtube-nocookie.com/embed/weZwqWu7iwQ</video:player_loc>
+      <video:duration>141</video:duration>
+      <video:publication_date>2026-12-10T01:14:42-08:00</video:publication_date>
+    </video:video>
   </url>
 </urlset>

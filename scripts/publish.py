@@ -63,11 +63,12 @@ def check_public_copy(text):
             "Remove the retired language label from public copy. Introduce the subject directly.")
 
 
-def private_dir():
+def private_dir(*, create=True):
     base = Path(os.environ.get("LOCALAPPDATA") or (Path.home() / ".local" / "state"))
     path = Path(os.environ.get("PRIYA_STATE_DIR", base / "PriyaYadavPublishing")).resolve()
     require(not path.is_relative_to(ROOT), "Keep PRIYA_STATE_DIR outside the repository.")
-    path.mkdir(mode=0o700, parents=True, exist_ok=True)
+    if create:
+        path.mkdir(mode=0o700, parents=True, exist_ok=True)
     return path
 
 
